@@ -111,3 +111,37 @@
     if (document.documentElement.classList.contains('motion-paused') && playing) stop();
   });
 })();
+
+// Maan Path Labs interactive screen preview switcher.
+(() => {
+  'use strict';
+  const preview = document.querySelector('[data-maan-preview]');
+  if (!preview) return;
+  const tabs = [...preview.querySelectorAll('[role="tab"]')];
+  const panels = [...preview.querySelectorAll('[role="tabpanel"]')];
+  const caption = document.getElementById('maan-screen-caption');
+  const captions = [
+    'Report History · Abnormal flags & quick actions',
+    'New Lab Report · Specimen intake & test panels',
+    'Staff Access · PIN-locked reporting desk'
+  ];
+  function activate(index, focusTab = false) {
+    const target = (index + tabs.length) % tabs.length;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === target));
+      tab.tabIndex = i === target ? 0 : -1;
+      panels[i].hidden = i !== target;
+    });
+    if (caption) caption.textContent = captions[target];
+    if (focusTab) tabs[target].focus();
+  }
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => activate(i)));
+  preview.addEventListener('keydown', event => {
+    if (!event.target.matches('[role="tab"]')) return;
+    const current = tabs.indexOf(event.target);
+    if (event.key === 'ArrowRight') { event.preventDefault(); activate(current + 1, true); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); activate(current - 1, true); }
+    else if (event.key === 'Home') { event.preventDefault(); activate(0, true); }
+    else if (event.key === 'End') { event.preventDefault(); activate(tabs.length - 1, true); }
+  });
+})();

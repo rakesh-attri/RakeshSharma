@@ -68,4 +68,6 @@ All asset paths are relative, so the same files work at the domain root or insid
 
 Chrome Web Store download added alongside Microsoft Edge, with bundled browser SVG icons and responsive store buttons.
 
-Top release announcement: SaralForce v2.1, with Chrome Web Store and Edge Add-ons links. Edit the release version in index.html when announcing a future update.
+Top release announcement: SaralForce v2.4.3, with Chrome Web Store and Edge Add-ons links. Edit the release version in index.html when announcing a future update.
+
+- Added **Maan Path Labs** (`#maan-path-labs`) to Selected Work with an interactive 3-screen preview (`maan-path-labs-history.png`, `maan-path-labs-report.jpg`, `maan-path-labs-access.png`).

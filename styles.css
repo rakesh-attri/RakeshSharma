@@ -49,3 +49,32 @@
 .visit-counter{display:inline-flex;align-items:center}
 .visit-counter img{display:block;height:20px;width:auto;border-radius:3px}
 @media(max-width:760px){.visit-counter{order:5;grid-column:1/-1;justify-self:center;margin-top:4px}}
+
+/* Maan Path Labs clinical project showcase */
+.project-maan{border-top:1px solid #2a303a;padding-top:60px}
+.project-maan .project-info .small-label{color:#8ec5bf}
+.project-maan .project-info p:not(.small-label){color:#9eabba}
+.maan-showcase{background:radial-gradient(ellipse at 0 100%,#7ad6cb4d,transparent 58%),#e6f3f1;border-radius:20px;padding:42px;display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;align-items:center;color:#0c2235}
+.maan-showcase-copy .small-label{font-size:8px;letter-spacing:1.2px;color:#0d6d66}
+.maan-showcase-copy h3{font:450 37px/1.15 var(--display);letter-spacing:-1.6px;margin:22px 0 15px}
+.maan-showcase-copy h3 em{color:#0d7c73}
+.maan-showcase-copy p{font-size:12px;line-height:1.8;color:#365768}
+.maan-symbol{display:inline-flex;margin-top:22px;color:#0d8d83}
+.maan-preview{min-width:0;overflow:hidden;border:1px solid #0e4a522e;border-radius:12px;background:#0f1e31;box-shadow:0 20px 35px #0b243226;transform:rotate(-1.5deg);transition:transform .3s}
+.maan-preview:hover{transform:rotate(0) translateY(-4px)}
+.maan-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#0d1d30;border-bottom:1px solid #ffffff14}
+.maan-dots{font-size:6px;letter-spacing:2px;color:#618094;flex-shrink:0}
+.maan-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.maan-tabs button{border:1px solid #ffffff20;background:#ffffff08;color:#b7cad6;border-radius:20px;padding:5px 10px;font-size:9px;font-weight:500;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.maan-tabs button:hover{color:#fff;border-color:#2dd4bf88}
+.maan-tabs button[aria-selected="true"]{background:#14b8a6;border-color:#14b8a6;color:#041d1c;font-weight:600}
+.maan-stage{background:#f4f8fa;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.maan-panel{width:100%;height:100%;display:grid;place-items:center}
+.maan-panel[hidden]{display:none!important}
+.maan-panel img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.maan-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 15px;font-size:7px;letter-spacing:1px;background:#0d1d30;color:#88a4b7;border-top:1px solid #ffffff14}
+.maan-caption>span:last-child{letter-spacing:0;color:#c8e5e2;font-size:9px;text-align:right}
+@media(max-width:1100px){.maan-showcase{padding:30px;gap:25px}.maan-showcase-copy h3{font-size:30px}}
+@media(max-width:760px){.project-maan{padding-top:40px}.maan-showcase{padding:27px 22px;grid-template-columns:1fr;gap:23px}.maan-showcase-copy{position:relative}.maan-showcase-copy h3{font-size:32px;margin:16px 0 10px}.maan-showcase-copy p{margin:0}.maan-symbol{position:absolute;right:5px;bottom:0;margin:0}.maan-preview{transform:none}.maan-toolbar{padding:10px}.maan-tabs button{font-size:8px;padding:4px 8px}.maan-caption{font-size:6px;padding:10px}.maan-caption>span:last-child{font-size:8px}}
+@media(max-width:390px){.maan-showcase{padding:24px 17px}.maan-dots{display:none}.maan-tabs{width:100%;justify-content:space-between}.maan-caption>span:last-child{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.maan-preview,.maan-tabs button{transition:none}}
