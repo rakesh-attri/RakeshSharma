@@ -71,3 +71,4 @@ Chrome Web Store download added alongside Microsoft Edge, with bundled browser S
 Top release announcement: SaralForce v2.4.3, with Chrome Web Store and Edge Add-ons links. Edit the release version in index.html when announcing a future update.
 
 - Added **Maan Path Labs** (`#maan-path-labs`) to Selected Work with an interactive 3-screen preview (`maan-path-labs-history.png`, `maan-path-labs-report.jpg`, `maan-path-labs-access.png`).
+- Added **SaralERP 2.0** (`#saral-erp`) to Selected Work with its Executive MIS Dashboard preview (`saral-erp-dashboard.jpg`).

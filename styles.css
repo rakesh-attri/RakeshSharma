@@ -50,19 +50,34 @@
 .visit-counter img{display:block;height:20px;width:auto;border-radius:3px}
 @media(max-width:760px){.visit-counter{order:5;grid-column:1/-1;justify-self:center;margin-top:4px}}
 
-/* Maan Path Labs clinical project showcase */
-.project-maan{border-top:1px solid #2a303a;padding-top:60px}
+/* Maan Path Labs & SaralERP 2.0 project showcases */
+.project-maan,.project-erp{border-top:1px solid #2a303a;padding-top:60px}
 .project-maan .project-info .small-label{color:#8ec5bf}
-.project-maan .project-info p:not(.small-label){color:#9eabba}
-.maan-showcase{background:radial-gradient(ellipse at 0 100%,#7ad6cb4d,transparent 58%),#e6f3f1;border-radius:20px;padding:42px;display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;align-items:center;color:#0c2235}
-.maan-showcase-copy .small-label{font-size:8px;letter-spacing:1.2px;color:#0d6d66}
-.maan-showcase-copy h3{font:450 37px/1.15 var(--display);letter-spacing:-1.6px;margin:22px 0 15px}
+.project-erp .project-info .small-label{color:#93b4fb}
+.project-maan .project-info p:not(.small-label),.project-erp .project-info p:not(.small-label){color:#9eabba}
+.maan-showcase,.erp-showcase{border-radius:20px;padding:42px;display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;align-items:center}
+.maan-showcase{background:radial-gradient(ellipse at 0 100%,#7ad6cb4d,transparent 58%),#e6f3f1;color:#0c2235}
+.erp-showcase{background:radial-gradient(ellipse at 0 100%,#93b4fb4d,transparent 58%),#e9effc;color:#0f172a}
+.maan-showcase-copy .small-label,.erp-showcase-copy .small-label{font-size:8px;letter-spacing:1.2px}
+.maan-showcase-copy .small-label{color:#0d6d66}
+.erp-showcase-copy .small-label{color:#1e40af}
+.maan-showcase-copy h3,.erp-showcase-copy h3{font:450 37px/1.15 var(--display);letter-spacing:-1.6px;margin:22px 0 15px}
 .maan-showcase-copy h3 em{color:#0d7c73}
-.maan-showcase-copy p{font-size:12px;line-height:1.8;color:#365768}
-.maan-symbol{display:inline-flex;margin-top:22px;color:#0d8d83}
-.maan-preview{min-width:0;overflow:hidden;border:1px solid #0e4a522e;border-radius:12px;background:#0f1e31;box-shadow:0 20px 35px #0b243226;transform:rotate(-1.5deg);transition:transform .3s}
-.maan-preview:hover{transform:rotate(0) translateY(-4px)}
-.maan-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#0d1d30;border-bottom:1px solid #ffffff14}
+.erp-showcase-copy h3 em{color:#1d4ed8}
+.maan-showcase-copy p,.erp-showcase-copy p{font-size:12px;line-height:1.8}
+.maan-showcase-copy p{color:#365768}
+.erp-showcase-copy p{color:#3b4d6b}
+.maan-symbol,.erp-symbol{display:inline-flex;margin-top:22px}
+.maan-symbol{color:#0d8d83}
+.erp-symbol{color:#1d4ed8}
+.maan-preview,.erp-preview{min-width:0;overflow:hidden;border-radius:12px;transform:rotate(-1.5deg);transition:transform .3s}
+.maan-preview{border:1px solid #0e4a522e;background:#0f1e31;box-shadow:0 20px 35px #0b243226}
+.erp-preview{border:1px solid #1e3a8a2e;background:#0d1321;box-shadow:0 20px 35px #0f172a26}
+.maan-preview:hover,.erp-preview:hover{transform:rotate(0) translateY(-4px)}
+.maan-toolbar,.erp-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #ffffff14}
+.maan-toolbar{background:#0d1d30}
+.erp-toolbar{background:#0b1120;color:#b8c7e0;font-size:9px}
+.erp-toolbar>span:last-child{font-size:8px;color:#7da2f7;letter-spacing:.6px}
 .maan-dots{font-size:6px;letter-spacing:2px;color:#618094;flex-shrink:0}
 .maan-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .maan-tabs button{border:1px solid #ffffff20;background:#ffffff08;color:#b7cad6;border-radius:20px;padding:5px 10px;font-size:9px;font-weight:500;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -72,9 +87,14 @@
 .maan-panel{width:100%;height:100%;display:grid;place-items:center}
 .maan-panel[hidden]{display:none!important}
 .maan-panel img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.maan-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 15px;font-size:7px;letter-spacing:1px;background:#0d1d30;color:#88a4b7;border-top:1px solid #ffffff14}
-.maan-caption>span:last-child{letter-spacing:0;color:#c8e5e2;font-size:9px;text-align:right}
-@media(max-width:1100px){.maan-showcase{padding:30px;gap:25px}.maan-showcase-copy h3{font-size:30px}}
-@media(max-width:760px){.project-maan{padding-top:40px}.maan-showcase{padding:27px 22px;grid-template-columns:1fr;gap:23px}.maan-showcase-copy{position:relative}.maan-showcase-copy h3{font-size:32px;margin:16px 0 10px}.maan-showcase-copy p{margin:0}.maan-symbol{position:absolute;right:5px;bottom:0;margin:0}.maan-preview{transform:none}.maan-toolbar{padding:10px}.maan-tabs button{font-size:8px;padding:4px 8px}.maan-caption{font-size:6px;padding:10px}.maan-caption>span:last-child{font-size:8px}}
-@media(max-width:390px){.maan-showcase{padding:24px 17px}.maan-dots{display:none}.maan-tabs{width:100%;justify-content:space-between}.maan-caption>span:last-child{font-size:7px}}
-@media(prefers-reduced-motion:reduce){.maan-preview,.maan-tabs button{transition:none}}
+.erp-preview>img{display:block;width:100%;height:auto}
+.maan-caption,.erp-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 15px;font-size:7px;letter-spacing:1px;border-top:1px solid #ffffff14}
+.maan-caption{background:#0d1d30;color:#88a4b7}
+.erp-caption{background:#0b1120;color:#8ea1c0}
+.maan-caption>span:last-child,.erp-caption>span:last-child{letter-spacing:0;font-size:9px;text-align:right}
+.maan-caption>span:last-child{color:#c8e5e2}
+.erp-caption>span:last-child{color:#cbdcf7}
+@media(max-width:1100px){.maan-showcase,.erp-showcase{padding:30px;gap:25px}.maan-showcase-copy h3,.erp-showcase-copy h3{font-size:30px}}
+@media(max-width:760px){.project-maan,.project-erp{padding-top:40px}.maan-showcase,.erp-showcase{padding:27px 22px;grid-template-columns:1fr;gap:23px}.maan-showcase-copy,.erp-showcase-copy{position:relative}.maan-showcase-copy h3,.erp-showcase-copy h3{font-size:32px;margin:16px 0 10px}.maan-showcase-copy p,.erp-showcase-copy p{margin:0}.maan-symbol,.erp-symbol{position:absolute;right:5px;bottom:0;margin:0}.maan-preview,.erp-preview{transform:none}.maan-toolbar,.erp-toolbar{padding:10px}.erp-toolbar{font-size:7px}.maan-tabs button{font-size:8px;padding:4px 8px}.maan-caption,.erp-caption{font-size:6px;padding:10px}.maan-caption>span:last-child,.erp-caption>span:last-child{font-size:8px}}
+@media(max-width:390px){.maan-showcase,.erp-showcase{padding:24px 17px}.maan-dots{display:none}.maan-tabs{width:100%;justify-content:space-between}.erp-toolbar{font-size:6px}.maan-caption>span:last-child,.erp-caption>span:last-child{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.maan-preview,.erp-preview,.maan-tabs button{transition:none}}
