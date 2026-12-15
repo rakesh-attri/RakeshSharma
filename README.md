@@ -73,3 +73,4 @@ Top release announcement: SaralForce v2.4.3, with Chrome Web Store and Edge Add-
 - Added **Maan Path Labs** (`#maan-path-labs`) to Selected Work with an interactive 3-screen preview (`maan-path-labs-history.png`, `maan-path-labs-report.jpg`, `maan-path-labs-access.png`).
 - Added **SaralERP 2.0** (`#saral-erp`) to Selected Work with its Executive MIS Dashboard preview (`saral-erp-dashboard.jpg`).
 - Added **AgentBuster** (`#agentbuster`) to Selected Work as an Agentforce QA & Validation tool (`agentbuster-studio.jpg`).
+- Added **Doctor’s Chamber** (`#doctors-chamber`) to Selected Work as an OPD & Prescription Desk (`doctors-chamber-rx.jpg`).
