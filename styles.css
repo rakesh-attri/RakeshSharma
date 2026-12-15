@@ -106,3 +106,107 @@
 @media(max-width:760px){.project-maan,.project-erp,.project-buster,.project-chamber{padding-top:40px}.maan-showcase,.erp-showcase,.buster-showcase,.chamber-showcase{padding:27px 22px;grid-template-columns:1fr;gap:23px}.maan-showcase-copy,.erp-showcase-copy,.buster-showcase-copy,.chamber-showcase-copy{position:relative}.maan-showcase-copy h3,.erp-showcase-copy h3,.buster-showcase-copy h3,.chamber-showcase-copy h3{font-size:32px;margin:16px 0 10px}.maan-showcase-copy p,.erp-showcase-copy p,.buster-showcase-copy p,.chamber-showcase-copy p{margin:0}.maan-symbol,.erp-symbol,.buster-symbol,.chamber-symbol{position:absolute;right:5px;bottom:0;margin:0}.maan-preview,.erp-preview,.buster-preview,.chamber-preview{transform:none}.maan-toolbar,.erp-toolbar,.buster-toolbar,.chamber-toolbar{padding:10px}.erp-toolbar,.buster-toolbar,.chamber-toolbar{font-size:7px}.maan-tabs button{font-size:8px;padding:4px 8px}.maan-caption,.erp-caption,.buster-caption,.chamber-caption{font-size:6px;padding:10px}.maan-caption>span:last-child,.erp-caption>span:last-child,.buster-caption>span:last-child,.chamber-caption>span:last-child{font-size:8px}}
 @media(max-width:390px){.maan-showcase,.erp-showcase,.buster-showcase,.chamber-showcase{padding:24px 17px}.maan-dots{display:none}.maan-tabs{width:100%;justify-content:space-between}.erp-toolbar,.buster-toolbar,.chamber-toolbar{font-size:6px}.maan-caption>span:last-child,.erp-caption>span:last-child,.buster-caption>span:last-child,.chamber-caption>span:last-child{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.maan-preview,.erp-preview,.buster-preview,.chamber-preview,.maan-tabs button{transition:none}}
+
+/* Architectural Career Access Passes (Experience ID Cards) */
+.experience-deck{border-block:1px solid var(--line);padding:26px 0 34px;margin-top:30px}
+.experience-head{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:20px}
+.experience-head>div:first-child{display:flex;align-items:center;gap:12px}
+.experience-head strong{font:650 53px/1 var(--display);letter-spacing:-3px;color:var(--orange)}
+.experience-head>div:first-child span{font-size:8px;letter-spacing:1.2px;line-height:1.8;color:var(--muted);max-width:56px}
+.experience-rail-label{text-align:right}
+.experience-rail-label>span{display:block;font-size:8px;letter-spacing:1.4px;color:var(--muted);font-weight:600}
+.experience-rail-label>p{font:550 17px/1.3 var(--display);letter-spacing:-.4px;margin:4px 0 0;color:var(--ink)}
+.experience-rail-label b{color:var(--orange);margin:0 6px;font-weight:400}
+
+/* Mounting Rail & Grommets */
+.id-rail{position:relative;height:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:center}
+.id-rail:before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,#24242138 6%,#24242138 94%,transparent);transform:translateY(-50%)}
+.id-rail>span{justify-self:center;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9e9c92);border:1.5px solid #494842;box-shadow:0 2px 4px #0002;z-index:1}
+
+/* Hanging Grid */
+.id-cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:-6px}
+.id-hang{display:flex;flex-direction:column;align-items:center;transform-origin:top center;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.id-hang:nth-child(1){transform:rotate(-1deg)}
+.id-hang:nth-child(2){transform:rotate(.8deg)}
+.id-hang:nth-child(3){transform:rotate(-.7deg)}
+.id-hang:nth-child(4){transform:rotate(1deg)}
+.id-hang:hover{transform:rotate(0) translateY(-4px);z-index:2}
+
+/* Woven Lanyard Strap */
+.id-strap{width:26px;height:40px;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:inset 1px 0 0 #ffffff33,inset -1px 0 0 #00000033,0 6px 12px #0000001f}
+.id-strap:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff0a 0 2px,#00000014 2px 4px);pointer-events:none}
+.id-strap>span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 7px/1 var(--display);letter-spacing:1.4px;color:#ffffffeb;text-shadow:0 1px 2px #00000059;position:relative;z-index:1}
+.id-strap--nexturn{background:linear-gradient(155deg,#0f172a,#1d4ed8)}
+.id-strap--wipro{background:linear-gradient(155deg,#351a55,#86198f)}
+.id-strap--appirio{background:linear-gradient(155deg,#1e3a5f,#4a7bb0)}
+.id-strap--sarvika{background:linear-gradient(155deg,#242421,#b45309)}
+
+/* Metallic Swivel Clasp */
+.id-clasp{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;margin-top:-2px;margin-bottom:-13px;filter:drop-shadow(0 3px 4px #0000002e)}
+.id-clasp>i{display:block;width:24px;height:7px;border-radius:3px;background:linear-gradient(180deg,#f8fafc,#94a3b8);border:1px solid #475569}
+.id-clasp>b{display:block;width:12px;height:14px;margin-top:-1px;border-radius:2px 2px 6px 6px;background:linear-gradient(135deg,#f1f5f9,#64748b);border:1px solid #334155;box-shadow:inset 0 2px 0 #ffffff80}
+
+/* Access Pass Card */
+.id-pass{width:100%;flex:1;position:relative;border-radius:16px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;box-shadow:0 16px 28px -12px #1c19172e,0 2px 6px #1c191712;transition:box-shadow .3s ease}
+.id-hang:hover .id-pass{box-shadow:0 24px 38px -12px #1c19173d,0 4px 12px #1c19171a}
+.id-pass:before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#ffffff55 0%,transparent 42%);pointer-events:none}
+.id-pass:after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px}
+.id-pass-slot{width:34px;height:6px;border-radius:99px;background:var(--paper);border:1px solid #00000024;box-shadow:inset 0 1px 2px #0000001f;margin-bottom:12px;flex-shrink:0}
+
+/* Card Color Variants */
+.id-pass--nexturn{background:radial-gradient(circle at 85% 15%,#1e3a8a66,transparent 55%),#0f172a;color:#f8fafc;border:1px solid #243656}
+.id-pass--nexturn:before{background:linear-gradient(125deg,#ffffff16 0%,transparent 45%)}
+.id-pass--nexturn:after{background:linear-gradient(90deg,#2563eb,#38bdf8)}
+.id-pass--nexturn .id-pass-slot{background:#1e293b;border-color:#334155}
+.id-pass--wipro{background:#fff;color:var(--ink);border:1px solid #ddd9cf}
+.id-pass--wipro:after{background:linear-gradient(90deg,#351a55,#be266a,#f57f2a,#7ec45f)}
+.id-pass--appirio{background:#f9fbfd;color:var(--ink);border:1px solid #d5dfe9}
+.id-pass--appirio:after{background:linear-gradient(90deg,#2c3e50,#5d94c8)}
+.id-pass--sarvika{background:#fffdf9;color:var(--ink);border:1px solid #dfd8cc}
+.id-pass--sarvika:after{background:linear-gradient(90deg,#242421,#d97706)}
+
+/* Logo Area */
+.id-pass-brand{height:40px;width:100%;display:flex;align-items:center;justify-content:center;padding-bottom:10px;border-bottom:1px solid #00000012;margin-bottom:12px}
+.id-pass--nexturn .id-pass-brand{border-color:#ffffff1c}
+.id-pass-brand img,.id-pass-brand svg{max-height:30px;width:auto;display:block}
+.nexturn-lockup{display:inline-flex;align-items:center;gap:7px;text-align:left}
+.nexturn-lockup>span{display:flex;flex-direction:column;line-height:1}
+.nexturn-lockup b{font:700 13px/1.05 var(--display);color:#fff;letter-spacing:-.3px}
+.nexturn-lockup small{font:500 6px/1.2 var(--body);color:#7dd3fc;letter-spacing:.3px;margin-top:2px}
+
+/* Round Photo */
+.id-pass-photo{width:64px;height:64px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#d9d7d0,#fff);box-shadow:0 6px 14px #0000001c;margin-bottom:10px;position:relative;flex-shrink:0}
+.id-pass--nexturn .id-pass-photo{background:linear-gradient(135deg,#38bdf8,#1d4ed8)}
+.id-pass-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+
+/* Typography & Chip Footer */
+.id-pass-name{font:700 12.5px/1.25 var(--display);margin:0;letter-spacing:-.2px}
+.id-pass-company{font:600 10.5px/1.35 var(--body);margin:5px 0 0}
+.id-pass--nexturn .id-pass-company{color:#7dd3fc}
+.id-pass--wipro .id-pass-company{color:#351a55}
+.id-pass--appirio .id-pass-company{color:#335b82}
+.id-pass--sarvika .id-pass-company{color:#9a3412}
+.id-pass-role{font:450 10px/1.4 var(--body);color:var(--muted);margin:3px 0 0}
+.id-pass--nexturn .id-pass-role{color:#94a3b8}
+.id-pass-foot{width:100%;margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;color:#00000038}
+.id-pass--nexturn .id-pass-foot{color:#ffffff40}
+
+@media(max-width:1100px){
+  .id-rail{display:none}
+  .id-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:0}
+  .id-hang:nth-child(n){transform:none}
+  .id-hang:hover{transform:translateY(-4px)}
+}
+@media(max-width:760px){
+  .experience-head{gap:12px;padding-bottom:16px}
+  .experience-head strong{font-size:42px}
+  .experience-rail-label{text-align:left}
+  .experience-rail-label>p{font-size:14px}
+}
+@media(max-width:480px){
+  .id-cards-grid{grid-template-columns:1fr;max-width:270px;margin-inline:auto;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .id-hang,.id-pass{transition:none}
+  .id-hang:hover{transform:none}
+}
