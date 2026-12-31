@@ -75,4 +75,4 @@ Top release announcement: SaralForce v2.4.5, with Chrome Web Store and Edge Add-
 - Added **AgentBuster** (`#agentbuster`) to Selected Work as an Agentforce QA & Validation tool (`agentbuster-studio.jpg`).
 - Added **Doctor’s Chamber** (`#doctors-chamber`) to Selected Work as an OPD & Prescription Desk (`doctors-chamber-rx.jpg`).
 - Redesigned the Experience section (`#about`) into 4 hanging Access Pass ID cards with woven lanyards, chrome clasps, round profile photo, and official logos for **NexTurn Inc.**, **Wipro**, **Appirio**, and **Sarvika Technologies Pvt Ltd.** (`Sr QA, Ecomm`).
-- Added **SaralAutomation** (`#saralautomation`) to Selected Work with its desktop Studio preview (`saralautomation-studio.png`) and published the standalone User Guide at `saralautomation/index.html` (`/saralautomation`).
+- Added **SaralAutomation** (`#saralautomation`) to Selected Work with its desktop Studio preview (`saralautomation-studio.png`) and published Documentation Ver. 2.0 at `saralautomation/index.html` (`/saralautomation`) with 35 interactive lightbox screenshots in `saralautomation/images/`.

@@ -181,6 +181,23 @@
   footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3); }
   .top-link { position: fixed; right: 22px; bottom: 22px; padding: 7px 12px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; text-decoration: none; color: var(--ink-2); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 
+
+  /* Screenshots */
+  figure.shot { margin: 6px 0 26px; }
+  figure.shot a.zoom { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(20,24,30,.06); cursor: zoom-in; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; line-height: 1.5; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 6px 0 22px; align-items: start; }
+  .gallery figure.shot { margin: 0; }
+  .gallery.three { grid-template-columns: 1.4fr 1fr 1fr; }
+  .gallery.wide-narrow { grid-template-columns: 2.2fr 1fr; }
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(10,12,16,.82); display: none; align-items: center; justify-content: center; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.4); background: #fff; }
+  .lightbox .cap { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #e8e6e1; font-size: 14px; padding: 0 20px; }
+  @media (max-width: 700px) {
+    .gallery, .gallery.three, .gallery.wide-narrow { grid-template-columns: 1fr; }
+  }
   @media (max-width: 900px) {
     .layout { grid-template-columns: minmax(0, 1fr); }
     .sidebar { position: fixed; z-index: 20; left: 0; top: 0; width: min(320px, 86vw); transform: translateX(-100%); transition: transform .2s ease; box-shadow: 0 0 30px rgba(0,0,0,.15); }
@@ -207,7 +224,7 @@
   <a class="back-link" href="../">← Back to Portfolio</a>
   <a class="brand" href="#top">
     <span class="brand-mark" aria-hidden="true">S</span>
-    <span><span class="brand-name">SaralAutomation</span><br><span class="brand-sub">User guide · v0.14</span></span>
+    <span><span class="brand-name">SaralAutomation</span><br><span class="brand-sub">User guide · Ver. 2.0 (v0.14)</span></span>
   </a>
   <input class="search" type="search" placeholder="Filter topics…" aria-label="Filter topics">
   <ul class="toc">
@@ -248,7 +265,7 @@
 
 <h1>SaralAutomation User Guide</h1>
 <p class="lead">Everything you need to build, run and automate Salesforce tests with SaralAutomation: from installing the app to running test plans in your deployment pipeline.</p>
-<p class="meta">Applies to SaralAutomation 0.14 · Windows, macOS and Linux</p>
+<p class="meta">Documentation Ver. 2.0 · Applies to SaralAutomation 0.14 · Windows, macOS and Linux</p>
 
 <div class="cards">
   <a class="card" href="#install"><b>Start here</b><span>Install, connect to Salesforce and record your first test in about ten minutes.</span></a>
@@ -260,6 +277,7 @@
 <!-- 1 -->
 <h2 id="introduction"><span class="sec-num">1.</span>Introduction<a class="anchor" href="#introduction">#</a></h2>
 <p>SaralAutomation is a desktop app for low-code, metadata-driven test automation of Salesforce. You record tests by right-clicking elements on real Salesforce pages. SaralAutomation stores <em>what you meant</em> (the object, the field, the action), not a fragile CSS selector, so your tests keep working when admins move fields, rename sections or change page layouts.</p>
+<figure class="shot"><a class="zoom" href="images/overview.png"><img src="images/overview.png" alt="Studio: the Explorer on the left, a test's steps in the middle and the selected step's properties on the right." width="1366" height="720" loading="lazy"></a><figcaption>Studio: the Explorer on the left, a test's steps in the middle and the selected step's properties on the right.</figcaption></figure>
 
 <h3 id="how-it-works">How it works</h3>
 <ol class="steps-list">
@@ -321,9 +339,16 @@
   <li><b>Record your first test.</b> Opens the New Test dialog filled in with the Sales app and a new Lead. Choose <span class="ui">Create</span> and start recording.</li>
 </ol>
 
+<div class="gallery">
+<figure class="shot"><a class="zoom" href="images/setup-welcome.png"><img src="images/setup-welcome.png" alt="Welcome: the Setup guide takes about five minutes." width="774" height="278" loading="lazy"></a><figcaption>Welcome: the Setup guide takes about five minutes.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/setup-browser.png"><img src="images/setup-browser.png" alt="Browser: use Chromium, or Chrome or Edge if installed." width="774" height="458" loading="lazy"></a><figcaption>Browser: use Chromium, or Chrome or Edge if installed.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/setup-connect.png"><img src="images/setup-connect.png" alt="Connect to Salesforce: Browser login or a Salesforce CLI alias." width="774" height="694" loading="lazy"></a><figcaption>Connect to Salesforce: Browser login or a Salesforce CLI alias.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/setup-sync.png"><img src="images/setup-sync.png" alt="Sync Metadata: copies objects, fields, layouts and apps." width="774" height="304" loading="lazy"></a><figcaption>Sync Metadata: copies objects, fields, layouts and apps.</figcaption></figure>
+</div>
 <!-- 3 -->
 <h2 id="projects"><span class="sec-num">3.</span>Projects and the Explorer<a class="anchor" href="#projects">#</a></h2>
 <p>A project is an ordinary folder of plain YAML files, so you can keep it in Git, review changes and share it with your team. The Explorer on the left shows its contents: <b>Tests</b>, <b>Features</b> and <b>Plans</b> first, everything else under <b>More</b>.</p>
+<figure class="shot"><a class="zoom" href="images/explorer.png"><img src="images/explorer.png" alt="The Explorer: Tests, Features and Plans first; everything else under More." width="1366" height="720" loading="lazy"></a><figcaption>The Explorer: Tests, Features and Plans first; everything else under More.</figcaption></figure>
 
 <h3 id="project-folders">What each folder holds</h3>
 <div class="table-wrap"><table>
@@ -358,11 +383,14 @@
   <tr><td class="ui">Duplicate</td><td></td><td>Makes a copy next to it and opens it.</td></tr>
   <tr><td class="ui">Delete…</td><td><kbd>Del</kbd></td><td>First lists what uses the file, then moves it to the Recycle Bin (or Trash), so you can restore it.</td></tr>
 </table></div>
+<figure class="shot"><a class="zoom" href="images/find-usages.png"><img src="images/find-usages.png" alt="Find Usages lists every file that uses the selected one, in a panel under the editor." width="1366" height="720" loading="lazy"></a><figcaption>Find Usages lists every file that uses the selected one, in a panel under the editor.</figcaption></figure>
 <p>Studio saves a draft of unsaved work every 30 seconds and offers to restore it after a crash. <kbd>Ctrl</kbd>+<kbd>K</kbd> opens the <b>Command palette</b>: type part of a name to run any action, or to open a file, a step of the open test or a field of the Metadata Cache.</p>
 
+<figure class="shot"><a class="zoom" href="images/command-palette.png"><img src="images/command-palette.png" alt="The Command palette (Ctrl+K) finds steps, fields, files and actions." width="1366" height="720" loading="lazy"></a><figcaption>The Command palette (Ctrl+K) finds steps, fields, files and actions.</figcaption></figure>
 <!-- 4 -->
 <h2 id="connections"><span class="sec-num">4.</span>Connections<a class="anchor" href="#connections">#</a></h2>
 <p>A connection is a saved way to sign in to one org (or other system) as one user. Open <span class="ui">Connections</span> on the left rail and choose <span class="ui">Add connection</span>. Tests refer to connections by name, so the same test can run against any org.</p>
+<figure class="shot"><a class="zoom" href="images/connections.png"><img src="images/connections.png" alt="The Connections page: each connection with its actions, and Password variables below." width="1366" height="720" loading="lazy"></a><figcaption>The Connections page: each connection with its actions, and Password variables below.</figcaption></figure>
 <div class="note"><strong>Secrets stay in your keychain</strong><p>Passwords, tokens, client secrets and private keys are stored only in your operating system's keychain (or in environment variables in CI), never in project files. Username, password and security-token login is deliberately not offered: Salesforce is retiring that login method and new orgs already block it.</p></div>
 
 <h3 id="connection-types">Salesforce connection types</h3>
@@ -434,6 +462,7 @@ overrides:
   <tr><td class="ui">Sync all</td><td>Rebuilds the cache.</td><td>The first time, or when something looks wrong.</td></tr>
 </table></div>
 <p>In the <b>Metadata Explorer</b>, search objects and fields (type <code>Lead Status</code> or <code>Lead.Status</code>), see a field's label, API name, type, picklist values and whether it's required, drag a field onto a page section of a test to add a step, and use <span class="ui">Find Usages</span> to see which tests use it.</p>
+<figure class="shot"><a class="zoom" href="images/metadata-explorer.png"><img src="images/metadata-explorer.png" alt="The Metadata Explorer: objects and fields from the org, with each field's API name, type and flags." width="1366" height="720" loading="lazy"></a><figcaption>The Metadata Explorer: objects and fields from the org, with each field's API name, type and flags.</figcaption></figure>
 <div class="tip"><strong>After every deployment</strong><p>Run <span class="ui">Sync Metadata → Sync changed</span> (or <code>saral sync-metadata --connection &lt;name&gt; --mode changed</code>) so new fields and picklist values are known before you record or run.</p></div>
 
 <!-- 6 -->
@@ -445,7 +474,9 @@ overrides:
   <li>Enter a name and folder, pick the connection and the Salesforce <b>App</b> (Sales, Service or a custom app), and optionally a <b>Start page</b> (an object's New form, list view or a record).</li>
   <li>Keep <span class="ui">Launch Saral Recorder</span> ticked and choose <span class="ui">Create</span>.</li>
 </ol>
+<figure class="shot"><a class="zoom" href="images/new-test.png"><img src="images/new-test.png" alt="The New Test dialog: name, folder, connection, app and an optional start page." width="1366" height="720" loading="lazy"></a><figcaption>The New Test dialog: name, folder, connection, app and an optional start page.</figcaption></figure>
 <p>The browser opens on the left, already signed in, on your start page. The Saral Recorder docks on the right. The test already has its first steps: connect, go to the app, go to the start page. To add steps to an existing test later, select it and choose <span class="ui">Record</span> (<kbd>R</kbd>), or right-click it and choose <span class="ui">Continue recording</span>.</p>
+<figure class="shot"><a class="zoom" href="images/record-options.png"><img src="images/record-options.png" alt="Record options: pick the connection, dock the Recorder, or record a web page." width="1366" height="720" loading="lazy"></a><figcaption>Record options: pick the connection, dock the Recorder, or record a web page.</figcaption></figure>
 
 <h3 id="right-click">Right-click to add steps</h3>
 <div class="table-wrap"><table>
@@ -457,6 +488,11 @@ overrides:
   <tr><td class="ui">Check page layout</td><td>Adds a step that checks the record page's sections and fields.</td></tr>
 </table></div>
 
+<div class="gallery three">
+<figure class="shot"><a class="zoom" href="images/quick-add.png"><img src="images/quick-add.png" alt="In the browser: right-click a field, pick Set, Assert or Click, then Save &amp; Run." width="470" height="402" loading="lazy"></a><figcaption>In the browser: right-click a field, pick Set, Assert or Click, then Save &amp; Run.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/recorder-set.png"><img src="images/recorder-set.png" alt="The step card in the Saral Recorder: Set a picklist value." width="600" height="1075" loading="lazy"></a><figcaption>The step card in the Saral Recorder: Set a picklist value.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/recorder-assert.png"><img src="images/recorder-assert.png" alt="Assert a field: choose the check and the expected value, or Use current value." width="600" height="1075" loading="lazy"></a><figcaption>Assert a field: choose the check and the expected value, or Use current value.</figcaption></figure>
+</div>
 <h3 id="save-and-run">Save &amp; Run or Save step</h3>
 <ul>
   <li><b>Save &amp; Run</b> (<kbd>Enter</kbd>) adds the step and runs it on the page at once, so the browser moves forward with your test. The step gets a ✓ or ✗. Use this almost always.</li>
@@ -502,6 +538,7 @@ expectedError: Contract Signed Date is required</code></pre></div>
   <li><b>Run from here</b> runs the selected step and every step after it, in the Recorder's browser as you left it.</li>
   <li><b>Test settings</b> (editor toolbar) holds parameters, inputs and outputs, data source, error mode, setup and teardown tests, cleanup, linked issues and evidence.</li>
 </ul>
+<figure class="shot"><a class="zoom" href="images/edit-as-yaml.png"><img src="images/edit-as-yaml.png" alt="Every step has a form; tick Edit as YAML to see or change its source." width="1366" height="720" loading="lazy"></a><figcaption>Every step has a form; tick Edit as YAML to see or change its source.</figcaption></figure>
 <p><b>Test error mode</b> decides what happens after a failed step: <code>skip</code> the remaining steps (default), <code>continue</code> with them (the test still fails), or <code>inherit</code> the run's setting.</p>
 
 <!-- 8 -->
@@ -640,6 +677,7 @@ Feature: Lead conversion keeps sales data
   <li>A line no phrase matches is underlined and listed under <b>To do</b>. Choose <span class="ui">Create step definition</span>, or <span class="ui">Record definition</span> to record its steps at once.</li>
   <li>Choose <span class="ui">Run feature</span>, or the run button beside one scenario.</li>
 </ol>
+<figure class="shot"><a class="zoom" href="images/feature-editor.png"><img src="images/feature-editor.png" alt="The Feature editor: undefined lines are listed under To do, with Create step definition and Record definition." width="1366" height="720" loading="lazy"></a><figcaption>The Feature editor: undefined lines are listed under To do, with Create step definition and Record definition.</figcaption></figure>
 <h3 id="step-definitions">Step definitions</h3>
 <p>A step definition is a phrase and the steps it runs, in <code>steps/*.steps.yaml</code>. You edit its steps like a test. Usually it is one Call Test step.</p>
 <div class="table-wrap"><table>
@@ -650,6 +688,7 @@ Feature: Lead conversion keeps sales data
   <tr><td><code>{}</code></td><td>Anything</td></tr>
   <tr><td><code>lead(s)</code>, <code>is/are</code></td><td>An optional part, or a choice</td></tr>
 </table></div>
+<figure class="shot"><a class="zoom" href="images/step-definitions.png"><img src="images/step-definitions.png" alt="A Step definitions file: each phrase and the steps it runs." width="1366" height="720" loading="lazy"></a><figcaption>A Step definitions file: each phrase and the steps it runs.</figcaption></figure>
 <p>Each placeholder has a parameter name, used as a variable in the steps. Variables a step stores are available to the later lines of the same scenario. A data table under a line is in <code>{DataTable}</code>, a doc string in <code>{DocString}</code>.</p>
 <p>Scenario Outlines run once per Examples row. Tags work in plans and the CLI without the <code>@</code>. When scenarios run, <code>cucumber.json</code> is written too. <span class="ui">Validate Project</span> and <code>saral validate</code> list lines with no matching phrase.</p>
 
@@ -680,8 +719,10 @@ export default async function run({ inputs, sf, assert }: CodeApi&lt;'LeadScore'
   <tr><td><code>log</code>, <code>assert</code>, <code>screenshot</code></td><td>Log (secrets masked), fail the step, add a screenshot</td></tr>
 </table></div>
 <p>Each Code step runs in its own process, with a time limit (30 s by default) and a memory limit (512 MB), so a crash or endless loop fails only that step. The code never gets a password or token: requests go through the run, which signs in.</p>
+<figure class="shot"><a class="zoom" href="images/code-editor.png"><img src="images/code-editor.png" alt="The code editor knows your inputs, outputs and the API." width="1366" height="720" loading="lazy"></a><figcaption>The code editor knows your inputs, outputs and the API.</figcaption></figure>
 <div class="warn"><strong>Trust before code runs</strong><p>Code is not sandboxed; it can do what you can do on your computer. Studio asks before a project's code runs for the first time, and again when files in <code>code/</code>, <code>package.json</code> or the lockfile change outside Studio. Withdraw trust with <span class="ui">Project menu → Trust code…</span>. In CI, <code>saral run</code> needs <code>--trust-code</code> or <code>SARAL_TRUST_CODE=1</code>; turn it on only for repositories whose changes are reviewed.</p></div>
 
+<figure class="shot"><a class="zoom" href="images/trust-code.png"><img src="images/trust-code.png" alt="Studio asks before a project's code runs for the first time." width="1366" height="720" loading="lazy"></a><figcaption>Studio asks before a project's code runs for the first time.</figcaption></figure>
 <!-- 14 -->
 <h2 id="locators"><span class="sec-num">14.</span>Locators and page objects<a class="anchor" href="#locators">#</a></h2>
 <p>For Salesforce fields, a step stores the object and field API name and the page it is on, never a selector. At run time SaralAutomation finds the field from the org's metadata, so a test still passes when a field moves, a section is renamed or a label changes.</p>
@@ -734,6 +775,10 @@ signIn: { kind: bearer }   <span class="cm"># none, basic, bearer, apiKey, oauth
   <li>The sign-in goes only to the connection's own host. A sign-in header typed into a file is refused.</li>
 </ul>
 
+<div class="gallery wide-narrow">
+<figure class="shot"><a class="zoom" href="images/rest-request.png"><img src="images/rest-request.png" alt="A REST Request step: method and path, Checks and Save values." width="1366" height="720" loading="lazy"></a><figcaption>A REST Request step: method and path, Checks and Save values.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/rest-request-details.png"><img src="images/rest-request-details.png" alt="After a run: what the step sent and received." width="339" height="452" loading="lazy"></a><figcaption>After a run: what the step sent and received.</figcaption></figure>
+</div>
 <h3 id="database">Database (PostgreSQL)</h3>
 <div class="code" data-lang="yaml"><pre><code>name: Erp
 auth: database
@@ -756,6 +801,7 @@ readOnly: true        <span class="cm"># Database Execute won't run on it</span>
   <li>Database Query runs read-only and returns records for For Each and Assert. Database Execute changes data; add <code>RETURNING id</code> to get values back, and clean up what a test adds.</li>
 </ul>
 
+<figure class="shot"><a class="zoom" href="images/database-connection.png"><img src="images/database-connection.png" alt="A Database connection: host, port, database, user, encryption and read-only." width="1366" height="720" loading="lazy"></a><figcaption>A Database connection: host, port, database, user, encryption and read-only.</figcaption></figure>
 <h3 id="email">Email</h3>
 <p><b>Gmail with an app password</b> is the quickest: the account needs 2-Step Verification; create the password under <span class="ui">Google Account → Security → 2-Step Verification → App passwords</span> and enter it in the connection. Gmail with OAuth and <b>Outlook / Microsoft 365</b> (through Microsoft Graph with your own Entra app registration) are also supported.</p>
 <div class="code" data-lang="yaml"><pre><code>- type: waitForEmail
@@ -777,6 +823,10 @@ readOnly: true        <span class="cm"># Database Execute won't run on it</span>
   <li><b>Read PDF or Word</b> reads text (all or some pages) and tables; check text, page count or a table cell found by its column heading and row text. Scanned PDFs have no text, and the step says so.</li>
   <li><b>Compare PDF or Word</b> compares the text line by line with a baseline in <code>data/</code>, with ignore patterns for dates and numbers. Fonts, colours and pictures are not compared.</li>
 </ul>
+<div class="gallery wide-narrow">
+<figure class="shot"><a class="zoom" href="images/read-document.png"><img src="images/read-document.png" alt="Read PDF or Word: check the page count and a table cell, and save values." width="1366" height="720" loading="lazy"></a><figcaption>Read PDF or Word: check the page count and a table cell, and save values.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/document-compare.png"><img src="images/document-compare.png" alt="Compare PDF or Word: the lines that differ from the baseline." width="339" height="282" loading="lazy"></a><figcaption>Compare PDF or Word: the lines that differ from the baseline.</figcaption></figure>
+</div>
 <p>Behind a proxy, REST, downloads, Gmail OAuth, Microsoft Graph, Jira, Slack and the driver download use the project's proxy profile. Not included yet: SOAP/WSDL, MySQL, SQL Server, Oracle and Zephyr.</p>
 
 <!-- 16 -->
@@ -788,6 +838,7 @@ readOnly: true        <span class="cm"># Database Execute won't run on it</span>
   <li>The run panel has <b>Steps</b> (each step's result and time), <b>Console</b> (the run's log) and <b>Evidence</b> (video and trace).</li>
   <li><span class="ui">Run options</span> switch screenshots on failure, video and trace for the next runs only.</li>
 </ul>
+<figure class="shot"><a class="zoom" href="images/run-progress.png"><img src="images/run-progress.png" alt="A run in progress: each step ticks off with its time, and the progress bar shows how far it is." width="1366" height="720" loading="lazy"></a><figcaption>A run in progress: each step ticks off with its time, and the progress bar shows how far it is.</figcaption></figure>
 <h3 id="run-recorder">Run from the Recorder</h3>
 <ul>
   <li><span class="ui">Run test</span> runs the whole test in the Recorder's browser. Turn on <b>Fresh browser</b> (⋯ menu) to use a new one.</li>
@@ -801,6 +852,10 @@ readOnly: true        <span class="cm"># Database Execute won't run on it</span>
   <li><span class="ui">Create bug…</span> previews a Jira issue with the summary, steps, error and screenshot; nothing is sent until you press Create bug.</li>
   <li><span class="ui">Open report</span> opens the HTML report.</li>
 </ul>
+<div class="gallery">
+<figure class="shot"><a class="zoom" href="images/run-failure.png"><img src="images/run-failure.png" alt="The Failure tab: the failed step, Expected vs Actual, the screenshot, Debug from step and Watch video." width="1366" height="720" loading="lazy"></a><figcaption>The Failure tab: the failed step, Expected vs Actual, the screenshot, Debug from step and Watch video.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/use-actual-value.png"><img src="images/use-actual-value.png" alt="The failed step selected: its actual value, with Use actual value and Re-run Step." width="1366" height="720" loading="lazy"></a><figcaption>The failed step selected: its actual value, with Use actual value and Re-run Step.</figcaption></figure>
+</div>
 <h3 id="debugger">The debugger</h3>
 <p>Click the dot before a step to set a <b>breakpoint</b>. While paused: <span class="ui">Continue</span>, <span class="ui">Step over</span> (a container or Call Test runs as one step), <span class="ui">Step into</span>, <span class="ui">Run to here</span> and <span class="ui">Pause</span>. <b>Pause on failure</b> stops after a failed step. The <b>Variables</b> panel shows every variable's name, scope and value.</p>
 
@@ -814,6 +869,10 @@ readOnly: true        <span class="cm"># Database Execute won't run on it</span>
   <tr><td>Trace</td><td>Off, On failure, Always</td><td>On failure</td></tr>
 </table></div>
 <p>Set evidence per test (<span class="ui">Test settings → Evidence</span>), per plan (plan editor), per project (<span class="ui">Project menu → Evidence</span>), for the next runs (<span class="ui">Run options</span>, or CLI flags) and per step (Behaviour, screenshots only). The most specific setting wins: step, then this run, then test, then plan, then project, then defaults.</p>
+<div class="gallery">
+<figure class="shot"><a class="zoom" href="images/test-evidence.png"><img src="images/test-evidence.png" alt="Test settings → Evidence: screenshots, screenshot area, video and trace." width="1366" height="720" loading="lazy"></a><figcaption>Test settings → Evidence: screenshots, screenshot area, video and trace.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/run-options.png"><img src="images/run-options.png" alt="Run options: evidence switches for the next runs only." width="1366" height="720" loading="lazy"></a><figcaption>Run options: evidence switches for the next runs only.</figcaption></figure>
+</div>
 <h3 id="report-formats">Reports</h3>
 <p>Each run writes its reports into <code>results/</code>:</p>
 <div class="table-wrap"><table>
@@ -835,6 +894,7 @@ readOnly: true        <span class="cm"># Database Execute won't run on it</span>
   <li>Set environment, browser, <b>workers</b> (tests in parallel), retries, <b>Test Cycles</b> (extra passes over failed tests), tags, SLAs, setup and teardown tests, evidence and notifications.</li>
   <li><span class="ui">Save plan</span>, then <span class="ui">Run plan</span>.</li>
 </ol>
+<figure class="shot"><a class="zoom" href="images/plan-editor.png"><img src="images/plan-editor.png" alt="The plan editor: environment, browser, workers, retries, tags, SLAs, evidence and Test Cycles." width="1366" height="720" loading="lazy"></a><figcaption>The plan editor: environment, browser, workers, retries, tags, SLAs, evidence and Test Cycles.</figcaption></figure>
 <div class="table-wrap"><table>
   <tr><th>Typical plan</th><th>Contents</th><th>Settings</th></tr>
   <tr><td><code>smoke</code></td><td>A few key flows, one data row each</td><td>1 worker, no retries; run after every deployment, including production</td></tr>
@@ -850,6 +910,10 @@ readOnly: true        <span class="cm"># Database Execute won't run on it</span>
   <li><b>Send results</b> of a plan: a comment on each linked Jira issue (after every run or only on failure), and a Slack summary with the HTML report attached if you want.</li>
   <li><b>Create bug…</b> from a failed step, with a preview of exactly what will be sent.</li>
 </ul>
+<div class="gallery">
+<figure class="shot"><a class="zoom" href="images/plan-send-results.png"><img src="images/plan-send-results.png" alt="Send results in the plan editor: Jira comments and a Slack summary with the HTML report." width="1366" height="720" loading="lazy"></a><figcaption>Send results in the plan editor: Jira comments and a Slack summary with the HTML report.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/create-bug.png"><img src="images/create-bug.png" alt="Create bug: a preview of exactly what will be sent to Jira." width="1366" height="720" loading="lazy"></a><figcaption>Create bug: a preview of exactly what will be sent to Jira.</figcaption></figure>
+</div>
 <p>The CLI sends results when a plan run ends. Studio sends only when you tick <span class="ui">Send results</span> beside <span class="ui">Run plan</span>, so trial runs don't post anything. A message that can't be sent is listed with the run and never fails it. <code>--no-notify</code> sends nothing.</p>
 
 <!-- 20 -->
@@ -1013,6 +1077,10 @@ git push -u origin main</code></pre></div></li>
   <tr><td class="ui">Help menu</td><td>Quick start, Setup guide, Keyboard shortcuts, What's new, Open logs folder, Report a problem (paths and user names masked), Check for updates, About.</td></tr>
 </table></div>
 
+<div class="gallery">
+<figure class="shot"><a class="zoom" href="images/settings.png"><img src="images/settings.png" alt="Settings: theme, browser, proxy, time limits and updates." width="1280" height="752" loading="lazy"></a><figcaption>Settings: theme, browser, proxy, time limits and updates.</figcaption></figure>
+<figure class="shot"><a class="zoom" href="images/help-menu.png"><img src="images/help-menu.png" alt="The Help menu." width="1280" height="752" loading="lazy"></a><figcaption>The Help menu.</figcaption></figure>
+</div>
 <!-- 24 -->
 <h2 id="shortcuts"><span class="sec-num">24.</span>Keyboard shortcuts<a class="anchor" href="#shortcuts">#</a></h2>
 <div class="table-wrap"><table>
@@ -1155,6 +1223,25 @@ git push -u origin main</code></pre></div></li>
     document.querySelectorAll('main h2[id]').forEach(function (h) { observer.observe(h); });
   }
 
+
+  // Screenshot lightbox
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'Screenshot');
+  box.innerHTML = '<img alt=""><div class="cap"></div>';
+  document.body.appendChild(box);
+  var boxImg = box.querySelector('img'), boxCap = box.querySelector('.cap');
+  document.querySelectorAll('a.zoom').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var img = a.querySelector('img');
+      boxImg.src = img.src; boxImg.alt = img.alt; boxCap.textContent = img.alt;
+      box.classList.add('open');
+    });
+  });
+  box.addEventListener('click', function () { box.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
   // Mobile menu
   var menu = document.querySelector('.menu-btn');
   var sidebar = document.getElementById('sidebar');
