@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaralAutomation User Guide</title>
+<meta name="description" content="SaralAutomation user guide: install, connect to Salesforce, record and run tests, test plans, other systems, command line and CI.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --sunken: #f3f1ec;
+    --ink: #1d2126;
+    --ink-2: #4a525c;
+    --ink-3: #6b737d;
+    --line: #e4e0d8;
+    --accent: #b45309;
+    --accent-ink: #8a3f06;
+    --accent-soft: #fdf1e2;
+    --info-soft: #eaf2fb;
+    --info: #1f5fa8;
+    --warn-soft: #fdf3e3;
+    --warn: #9a5b00;
+    --ok-soft: #e9f6ee;
+    --ok: #1f7a45;
+    --code-bg: #f5f3ee;
+    --code-ink: #24292f;
+    --radius: 8px;
+    --sidebar: 288px;
+    --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181c;
+      --surface: #1b1f24;
+      --sunken: #20252b;
+      --ink: #e8e6e1;
+      --ink-2: #b9bcc1;
+      --ink-3: #8d939a;
+      --line: #2e343b;
+      --accent: #f0a04b;
+      --accent-ink: #f6b76d;
+      --accent-soft: #2a2117;
+      --info-soft: #17222f;
+      --info: #7fb2ea;
+      --warn-soft: #2a2114;
+      --warn: #e7b25a;
+      --ok-soft: #15261c;
+      --ok: #6cc890;
+      --code-bg: #1f242a;
+      --code-ink: #e3e1dc;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-ink); text-underline-offset: 2px; }
+  a:hover { color: var(--accent); }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: 100vh; }
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    border-right: 1px solid var(--line); background: var(--surface);
+    padding: 22px 18px 40px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px;
+    font-size: 12.5px; font-weight: 500; color: var(--ink-3); text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent-ink); }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; text-decoration: none; color: var(--ink); }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px; background: var(--accent);
+    color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 17px;
+  }
+  .brand-name { font-weight: 700; font-size: 17px; line-height: 1.2; }
+  .brand-sub { font-size: 12.5px; color: var(--ink-3); }
+  .search {
+    width: 100%; padding: 8px 11px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; margin-bottom: 14px;
+  }
+  .search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .toc { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .toc li { margin: 0; }
+  .toc a {
+    display: block; padding: 5px 10px; border-radius: 6px; color: var(--ink-2); text-decoration: none;
+    border-left: 2px solid transparent;
+  }
+  .toc a:hover { background: var(--sunken); color: var(--ink); }
+  .toc a.active { color: var(--accent-ink); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 500; }
+  .toc .group { margin: 16px 0 4px; padding: 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .toc .hidden { display: none; }
+
+  main { padding: 48px 56px 96px; max-width: 980px; min-width: 0; }
+  .menu-btn { display: none; }
+
+  /* Typography */
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 {
+    font-size: 27px; line-height: 1.25; margin: 72px 0 14px; padding-top: 8px;
+    border-top: 1px solid var(--line); letter-spacing: -0.005em;
+  }
+  h3 { font-size: 19.5px; margin: 34px 0 8px; }
+  h4 { font-size: 16px; margin: 24px 0 6px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin: 4px 0; }
+  .lead { font-size: 19px; color: var(--ink-2); max-width: 720px; }
+  .sec-num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .anchor { opacity: 0; margin-left: 8px; text-decoration: none; color: var(--ink-3); font-weight: 400; }
+  h2:hover .anchor, h3:hover .anchor { opacity: 1; }
+  kbd {
+    font: 500 12.5px var(--mono); padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px;
+    border-radius: 5px; background: var(--surface); white-space: nowrap;
+  }
+  code { font: 0.88em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; color: var(--code-ink); }
+  .ui { font-weight: 600; }
+
+  /* Code blocks */
+  .code { position: relative; margin: 0 0 18px; }
+  .code pre {
+    margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--line);
+    border-radius: var(--radius); font: 13.5px/1.6 var(--mono); color: var(--code-ink);
+  }
+  .code pre code { background: none; padding: 0; font-size: inherit; }
+  .code .lang { position: absolute; top: 7px; right: 66px; font: 11px var(--mono); color: var(--ink-3); text-transform: uppercase; }
+  .copy {
+    position: absolute; top: 6px; right: 6px; font: 500 12px var(--font); padding: 3px 9px;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink-2); cursor: pointer;
+  }
+  .copy:hover { color: var(--ink); border-color: var(--ink-3); }
+  .cm { color: var(--ink-3); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { background: var(--sunken); font-weight: 600; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td code { white-space: nowrap; }
+
+  /* Callouts */
+  .note, .warn, .tip {
+    border-radius: var(--radius); padding: 12px 16px; margin: 0 0 18px; font-size: 15px; border-left: 4px solid;
+  }
+  .note { background: var(--info-soft); border-color: var(--info); }
+  .warn { background: var(--warn-soft); border-color: var(--warn); }
+  .tip { background: var(--ok-soft); border-color: var(--ok); }
+  .note strong:first-child, .warn strong:first-child, .tip strong:first-child { display: block; margin-bottom: 2px; }
+  .note p:last-child, .warn p:last-child, .tip p:last-child { margin-bottom: 0; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+  .card {
+    display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); text-decoration: none; color: var(--ink);
+  }
+  .card:hover { border-color: var(--accent); color: var(--ink); }
+  .card b { display: block; margin-bottom: 3px; }
+  .card span { font-size: 14px; color: var(--ink-2); }
+
+  .steps-list { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps-list > li { counter-increment: s; position: relative; padding-left: 38px; margin: 10px 0; }
+  .steps-list > li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: 13.5px; display: grid; place-items: center;
+  }
+  .meta { font-size: 13.5px; color: var(--ink-3); margin-bottom: 28px; }
+  footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3); }
+  .top-link { position: fixed; right: 22px; bottom: 22px; padding: 7px 12px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; text-decoration: none; color: var(--ink-2); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { position: fixed; z-index: 20; left: 0; top: 0; width: min(320px, 86vw); transform: translateX(-100%); transition: transform .2s ease; box-shadow: 0 0 30px rgba(0,0,0,.15); }
+    .sidebar.open { transform: none; }
+    main { padding: 70px 20px 80px; }
+    .menu-btn {
+      display: block; position: fixed; z-index: 30; top: 12px; left: 12px; padding: 7px 12px; font: 500 14px var(--font);
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+    }
+    h1 { font-size: 31px; }
+    h2 { font-size: 23px; }
+  }
+  @media print {
+    .sidebar, .menu-btn, .copy, .top-link, .back-link { display: none; }
+    .layout { display: block; }
+    main { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">☰ Contents</button>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents">
+  <a class="back-link" href="../">← Back to Portfolio</a>
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">S</span>
+    <span><span class="brand-name">SaralAutomation</span><br><span class="brand-sub">User guide · v0.14</span></span>
+  </a>
+  <input class="search" type="search" placeholder="Filter topics…" aria-label="Filter topics">
+  <ul class="toc">
+    <li class="group">Get started</li>
+    <li><a href="#introduction">1. Introduction</a></li>
+    <li><a href="#install">2. Install and first run</a></li>
+    <li><a href="#projects">3. Projects and the Explorer</a></li>
+    <li><a href="#connections">4. Connections</a></li>
+    <li><a href="#metadata">5. Metadata</a></li>
+    <li class="group">Build tests</li>
+    <li><a href="#recording">6. Recording tests</a></li>
+    <li><a href="#editing">7. Editing tests</a></li>
+    <li><a href="#steps">8. Step reference</a></li>
+    <li><a href="#variables">9. Variables and expressions</a></li>
+    <li><a href="#data-driven">10. Data-driven tests</a></li>
+    <li><a href="#reusable">11. Reusable tests and cleanup</a></li>
+    <li><a href="#features">12. Features (Gherkin)</a></li>
+    <li><a href="#code-steps">13. Code steps</a></li>
+    <li><a href="#locators">14. Locators and page objects</a></li>
+    <li><a href="#other-systems">15. Testing other systems</a></li>
+    <li class="group">Run and report</li>
+    <li><a href="#running">16. Running and debugging</a></li>
+    <li><a href="#reports">17. Evidence and reports</a></li>
+    <li><a href="#plans">18. Test Plans</a></li>
+    <li><a href="#jira-slack">19. Jira and Slack</a></li>
+    <li class="group">Automate</li>
+    <li><a href="#cli">20. Command line (saral)</a></li>
+    <li><a href="#ci">21. CI/CD and deployments</a></li>
+    <li><a href="#git">22. Working with Git</a></li>
+    <li class="group">Reference</li>
+    <li><a href="#settings">23. Settings and Help</a></li>
+    <li><a href="#shortcuts">24. Keyboard shortcuts</a></li>
+    <li><a href="#troubleshooting">25. Troubleshooting</a></li>
+    <li><a href="#glossary">26. Glossary</a></li>
+  </ul>
+</nav>
+<main id="top">
+
+<h1>SaralAutomation User Guide</h1>
+<p class="lead">Everything you need to build, run and automate Salesforce tests with SaralAutomation: from installing the app to running test plans in your deployment pipeline.</p>
+<p class="meta">Applies to SaralAutomation 0.14 · Windows, macOS and Linux</p>
+
+<div class="cards">
+  <a class="card" href="#install"><b>Start here</b><span>Install, connect to Salesforce and record your first test in about ten minutes.</span></a>
+  <a class="card" href="#recording"><b>Record tests</b><span>Right-click fields on real Salesforce pages; no locators to write.</span></a>
+  <a class="card" href="#plans"><b>Run at scale</b><span>Test Plans, parallel workers, data-driven runs and reports.</span></a>
+  <a class="card" href="#ci"><b>Automate</b><span>The <code>saral</code> command line, Docker and CI templates for every deployment.</span></a>
+</div>
+
+<!-- 1 -->
+<h2 id="introduction"><span class="sec-num">1.</span>Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>SaralAutomation is a desktop app for low-code, metadata-driven test automation of Salesforce. You record tests by right-clicking elements on real Salesforce pages. SaralAutomation stores <em>what you meant</em> (the object, the field, the action), not a fragile CSS selector, so your tests keep working when admins move fields, rename sections or change page layouts.</p>
+
+<h3 id="how-it-works">How it works</h3>
+<ol class="steps-list">
+  <li><b>Connect</b> to an org and <b>sync its metadata</b>: objects, fields, picklists, layouts, apps and components are cached on your computer.</li>
+  <li><b>Record</b> steps with the Saral Recorder, docked beside a live, signed-in browser. Each step names a field by its API name.</li>
+  <li><b>Run</b> tests one by one, data-driven, or in Test Plans with parallel workers, from the app or the command line.</li>
+  <li><b>Review</b> results in the Run view and HTML reports, with screenshots, video and traces for every failure.</li>
+</ol>
+
+<h3 id="main-areas">The main areas of the app</h3>
+<div class="table-wrap"><table>
+  <tr><th>Area</th><th>What it is for</th></tr>
+  <tr><td class="ui">Studio</td><td>The main window: projects, tests, the step editor, runs and reports.</td></tr>
+  <tr><td class="ui">Saral Recorder</td><td>A panel docked beside a live Salesforce browser. Turns your right-clicks into steps.</td></tr>
+  <tr><td class="ui">Metadata Explorer</td><td>Browse the org's objects, fields, record types, layouts, apps, Lightning pages, LWC, Aura and Visualforce.</td></tr>
+  <tr><td class="ui">Run view</td><td>Live progress, the debugger, failure details and evidence (screenshots, video, trace).</td></tr>
+  <tr><td class="ui">Test Plans</td><td>Named sets of tests with environment, browser, workers, retries, tags and notifications.</td></tr>
+  <tr><td class="ui"><code>saral</code> CLI</td><td>Runs tests and plans headless, on your computer, in Docker or in any CI system.</td></tr>
+</table></div>
+
+<h3 id="what-you-can-test">What you can test</h3>
+<ul>
+  <li><b>Salesforce UI:</b> record pages, Dynamic Forms, the record header and highlights panel, path, related lists, record actions, tabs, list views, console apps, modals, toasts and error dialogs, Visualforce, custom LWC and managed-package components.</li>
+  <li><b>Salesforce data and logic:</b> create, read, update and delete records through the API, SOQL queries, anonymous Apex, Bulk API loads, lead conversion, approvals, validation rules and Flows.</li>
+  <li><b>Page layouts:</b> check that a record page shows the sections and fields you expect.</li>
+  <li><b>Other systems:</b> REST services, PostgreSQL databases, email (Gmail, Outlook / Microsoft 365), downloaded files, and PDF or Word documents.</li>
+  <li><b>Team tools:</b> send results to Jira and Slack, and create a Jira bug from a failed step.</li>
+</ul>
+
+<!-- 2 -->
+<h2 id="install"><span class="sec-num">2.</span>Install and first run<a class="anchor" href="#install">#</a></h2>
+
+<h3 id="requirements">Requirements</h3>
+<ul>
+  <li>Windows 10 or 11, macOS (Apple Silicon or Intel) or Linux (AppImage or <code>.deb</code>). No administrator rights are needed on Windows.</li>
+  <li>A Salesforce org and a user who can sign in to it. Lightning Experience is supported; Salesforce Classic is not.</li>
+  <li>Recommended: the <a href="https://developer.salesforce.com/tools/salesforcecli">Salesforce CLI</a> (<code>sf</code>) for the quickest sign-in.</li>
+  <li>Optional: Docker, only for CI or server runs and for database tests. You never need it for everyday testing.</li>
+</ul>
+
+<h3 id="install-steps">Install</h3>
+<p>Download the installer for your system from the SaralAutomation downloads page, then:</p>
+<div class="table-wrap"><table>
+  <tr><th>System</th><th>How</th></tr>
+  <tr><td>Windows</td><td>Run the <code>.exe</code> installer. If Windows SmartScreen shows "Windows protected your PC", choose <span class="ui">More info → Run anyway</span>.</td></tr>
+  <tr><td>macOS</td><td>Open the <code>.dmg</code> for your Mac (Apple Silicon or Intel) and drag SaralAutomation to Applications. The first time, right-click the app and choose <span class="ui">Open</span>.</td></tr>
+  <tr><td>Linux</td><td>Make the AppImage executable and run it, or install the <code>.deb</code> package.</td></tr>
+</table></div>
+<p>To see your version or find a newer one, use <span class="ui">Help → Check for updates…</span>.</p>
+
+<h3 id="setup-guide">The Setup guide</h3>
+<p>The first time you start SaralAutomation, the Setup guide walks you through everything. Every step has <span class="ui">Skip setup</span>, and <span class="ui">Help → Setup guide…</span> opens it again later.</p>
+<ol class="steps-list">
+  <li><b>Create a project.</b> Type a name, choose <span class="ui">Create project…</span> and pick a folder. Or open an existing project folder, or one of your recent projects.</li>
+  <li><b>Get a browser.</b> <span class="ui">Install browser</span> downloads Chromium once. If Chrome or Edge is installed, you can use it instead.</li>
+  <li><b>Connect to Salesforce.</b> Choose Browser login (recommended), a Salesforce CLI alias, or your own connected app. See <a href="#connections">Connections</a>.</li>
+  <li><b>Test connection.</b> Shows the org name and ID, your user name and the API version. If it fails, the message says why in one line.</li>
+  <li><b>Sync Metadata.</b> Copies the org's objects, fields, layouts and apps into the Metadata Cache, with a progress bar.</li>
+  <li><b>Record your first test.</b> Opens the New Test dialog filled in with the Sales app and a new Lead. Choose <span class="ui">Create</span> and start recording.</li>
+</ol>
+
+<!-- 3 -->
+<h2 id="projects"><span class="sec-num">3.</span>Projects and the Explorer<a class="anchor" href="#projects">#</a></h2>
+<p>A project is an ordinary folder of plain YAML files, so you can keep it in Git, review changes and share it with your team. The Explorer on the left shows its contents: <b>Tests</b>, <b>Features</b> and <b>Plans</b> first, everything else under <b>More</b>.</p>
+
+<h3 id="project-folders">What each folder holds</h3>
+<div class="table-wrap"><table>
+  <tr><th>Explorer item</th><th>Folder / file</th><th>What it holds</th></tr>
+  <tr><td class="ui">Tests</td><td><code>tests/**/*.test.yaml</code></td><td>Your test cases, one file each. Built with the Recorder or by hand.</td></tr>
+  <tr><td class="ui">Features</td><td><code>features/**/*.feature</code></td><td>Gherkin scenarios (Given / When / Then) that run like tests. See <a href="#features">Features</a>.</td></tr>
+  <tr><td class="ui">Plans</td><td><code>plans/*.plan.yaml</code></td><td>Test Plans: a set of tests plus run settings. What CI runs.</td></tr>
+  <tr><td class="ui">Step definitions</td><td><code>steps/*.steps.yaml</code></td><td>What each Gherkin phrase runs, usually a call to a reusable test.</td></tr>
+  <tr><td class="ui">Code</td><td><code>code/*.code.yaml</code> + <code>.ts</code>/<code>.js</code></td><td>Your own TypeScript or JavaScript for what no built-in step does.</td></tr>
+  <tr><td class="ui">Page Objects</td><td><code>pageobjects/**/*.po.yaml</code></td><td>Element names and locators for pages Salesforce metadata doesn't describe (Visualforce, Experience Cloud, external sites, custom components).</td></tr>
+  <tr><td class="ui">Data</td><td><code>data/</code></td><td>Excel, CSV or JSON files for data-driven tests, plus PDF/Word baselines.</td></tr>
+  <tr><td class="ui">Environments</td><td><code>environments/*.yaml</code></td><td>dev, uat, prod…: which org and user each run uses, and environment variables.</td></tr>
+  <tr><td class="ui">Connections</td><td><code>connections/*.yaml</code></td><td>How to sign in to each org or system. Secrets are never stored here.</td></tr>
+  <tr><td class="ui">Project</td><td><code>saral.project.yaml</code></td><td>Project-wide defaults: evidence, timeouts, browser permissions, proxy.</td></tr>
+  <tr><td>—</td><td><code>results/</code></td><td>Run results and reports. Don't commit this folder.</td></tr>
+</table></div>
+
+<h3 id="explorer">Using the Explorer</h3>
+<ul>
+  <li>The three buttons at the top create a <span class="ui">New test</span> (+), a <span class="ui">New test plan</span>, and a <span class="ui">New file</span> (Feature, Step definitions or Code file).</li>
+  <li><span class="ui">Filter files</span> and the <span class="ui">All / Recent / Favourites</span> chips narrow the tree. Star a file to add it to Favourites.</li>
+  <li>Click to open a file; <kbd>Ctrl</kbd>+click to pick several tests, then <span class="ui">Run selected</span>. Drag a test onto the steps of another test to call it.</li>
+  <li>Row badges show unsaved changes, Git status, errors and files that contain code.</li>
+</ul>
+
+<h3 id="file-actions">Rename, copy or delete a file</h3>
+<p>Right-click a file in the Explorer:</p>
+<div class="table-wrap"><table>
+  <tr><th>Action</th><th>Key</th><th>What it does</th></tr>
+  <tr><td class="ui">Find Usages</td><td></td><td>Lists every test, plan, step definition or environment that uses the file, in a panel under the editor.</td></tr>
+  <tr><td class="ui">Rename or move…</td><td><kbd>F2</kbd></td><td>Gives the file another name or folder and updates every file that refers to it.</td></tr>
+  <tr><td class="ui">Duplicate</td><td></td><td>Makes a copy next to it and opens it.</td></tr>
+  <tr><td class="ui">Delete…</td><td><kbd>Del</kbd></td><td>First lists what uses the file, then moves it to the Recycle Bin (or Trash), so you can restore it.</td></tr>
+</table></div>
+<p>Studio saves a draft of unsaved work every 30 seconds and offers to restore it after a crash. <kbd>Ctrl</kbd>+<kbd>K</kbd> opens the <b>Command palette</b>: type part of a name to run any action, or to open a file, a step of the open test or a field of the Metadata Cache.</p>
+
+<!-- 4 -->
+<h2 id="connections"><span class="sec-num">4.</span>Connections<a class="anchor" href="#connections">#</a></h2>
+<p>A connection is a saved way to sign in to one org (or other system) as one user. Open <span class="ui">Connections</span> on the left rail and choose <span class="ui">Add connection</span>. Tests refer to connections by name, so the same test can run against any org.</p>
+<div class="note"><strong>Secrets stay in your keychain</strong><p>Passwords, tokens, client secrets and private keys are stored only in your operating system's keychain (or in environment variables in CI), never in project files. Username, password and security-token login is deliberately not offered: Salesforce is retiring that login method and new orgs already block it.</p></div>
+
+<h3 id="connection-types">Salesforce connection types</h3>
+<div class="table-wrap"><table>
+  <tr><th>Type</th><th>Best for</th><th>What you enter</th></tr>
+  <tr><td class="ui">Browser login</td><td>Everyone; the recommended start</td><td>An alias and the org type (Production/Developer Edition, Sandbox or My Domain). You sign in in your browser; the Salesforce CLI keeps the sign-in.</td></tr>
+  <tr><td class="ui">Salesforce CLI alias</td><td>People who already use the Salesforce CLI</td><td>The alias of an org you signed in to with <code>sf org login web</code>.</td></tr>
+  <tr><td class="ui">OAuth web (browser sign-in)</td><td>Teams with their own External Client App and no CLI</td><td>Login URL, Client ID (consumer key), callback port, and the secret only if the app requires it.</td></tr>
+  <tr><td class="ui">OAuth JWT</td><td>CI and unattended runs as a named user</td><td>Login URL, Client ID, username and a private key (file path or stored in the keychain).</td></tr>
+  <tr><td class="ui">OAuth Client Credentials</td><td>Server-to-server runs as an integration user</td><td>My Domain URL, Client ID and client secret.</td></tr>
+  <tr><td class="ui">Run as user</td><td>Testing as a sales rep, a manager or another profile</td><td>An admin connection to go through and the user to sign in as. No password is stored.</td></tr>
+  <tr><td class="ui">Web</td><td>Recording and testing non-Salesforce web pages</td><td>The site address.</td></tr>
+</table></div>
+<p>Other systems have their own types: <span class="ui">Web service</span>, <span class="ui">Database</span>, <span class="ui">Email</span>, <span class="ui">Jira</span> and <span class="ui">Slack</span>. See <a href="#other-systems">Testing other systems</a>.</p>
+<p>Each connection row has <span class="ui">Test connection</span>, <span class="ui">Open browser</span>, <span class="ui">Edit</span>, <span class="ui">Per environment</span>, and in its <span class="ui">···</span> menu <span class="ui">Find Usages</span> and <span class="ui">Delete…</span>. After a successful test, <span class="ui">Sync Metadata now</span> refreshes the org's metadata in one click.</p>
+
+<h3 id="cli-alias">Set up a Salesforce CLI alias</h3>
+<div class="code" data-lang="powershell"><pre><code>npm install -g @salesforce/cli        <span class="cm"># once, if you don't have it</span>
+
+<span class="cm"># Production or Developer Edition</span>
+sf org login web --alias my-dev --instance-url https://login.salesforce.com
+<span class="cm"># Sandbox</span>
+sf org login web --alias my-uat --instance-url https://test.salesforce.com
+<span class="cm"># Or your My Domain URL (works for both)</span>
+sf org login web --alias my-dev --instance-url https://yourcompany.my.salesforce.com
+
+sf org list                           <span class="cm"># saved sign-ins</span>
+sf org display --target-org my-dev    <span class="cm"># instance URL and status</span></code></pre></div>
+<p>Then add a connection of type <span class="ui">Salesforce CLI alias</span> with the same alias, and choose <span class="ui">Test connection</span>. The CLI keeps and refreshes the sign-in, so you sign in only once.</p>
+<div class="warn"><strong>Don't mix sign-in types for one user</strong><p>Signing in to the same user with JWT and with the browser under one alias breaks the alias. If that happens, run <code>sf org logout --target-org &lt;alias&gt;</code> and sign in with the browser again. Keep JWT for CI.</p></div>
+
+<h3 id="external-client-app">Create an External Client App (OAuth web, JWT, Client Credentials)</h3>
+<ol class="steps-list">
+  <li>In Salesforce Setup, open <span class="ui">External Client App Manager → New External Client App</span>. Name it, for example <code>SaralAutomation</code>, with distribution state <b>Local</b>.</li>
+  <li>Enable OAuth. Callback URL: <code>http://localhost:1717/callback</code> (the same port as the connection's <em>Callback port</em>). Scopes: <code>api</code>, <code>refresh_token, offline_access</code> and <code>web</code>.</li>
+  <li>For OAuth web, tick <b>Require PKCE</b>. If you untick <em>Require secret for Web Server Flow</em>, no client secret is needed. For JWT, tick <b>Enable JWT Bearer Flow</b> and upload your certificate. For Client Credentials, enable that flow and set the <b>Run As</b> user under OAuth Policies.</li>
+  <li>Save, then copy the <b>Consumer Key</b> (the connection's Client ID) from <span class="ui">Settings → OAuth Settings</span>.</li>
+  <li>For JWT, set <em>Permitted users</em> to <b>Admin approved users are pre-authorized</b> and add the user's profile or permission set. Changes can take up to 10 minutes.</li>
+</ol>
+<p>To make a key and certificate for JWT:</p>
+<div class="code" data-lang="shell"><pre><code>openssl req -x509 -newkey rsa:2048 -nodes -days 365 -keyout server.key -out server.crt -subj "/CN=SaralAutomation"</code></pre></div>
+<p>Upload <code>server.crt</code> to the app. Keep <code>server.key</code> private and outside your project folder.</p>
+
+<h3 id="run-as-user">Run as user</h3>
+<p>A Run as user connection signs in as another org user through an admin connection, so you can test permissions and sharing without storing that user's password. The org needs <span class="ui">Setup → Login Access Policies → Administrators Can Log in as Any User</span>, and the admin needs the Manage Users permission. Before any step runs, SaralAutomation checks that the page really belongs to that user.</p>
+
+<h3 id="password-variables">Password variables</h3>
+<p>For secrets your tests need that aren't a Salesforce login (an external portal password, a PIN, an API key), use <span class="ui">Connections → Password variables</span>: enter a <b>Key</b> such as <code>LeadPortal</code> and its <b>Value</b>, then <span class="ui">Save to keychain</span>. Add a parameter of type <em>password</em> with that key to a test or environment and use it as <code>{LeadPortal}</code>. Its value shows as <code>***</code> in logs, step labels, results and reports. In CI, set it as <code>SARAL_SECRET_VARIABLES_LEADPORTAL</code>.</p>
+
+<h3 id="environments">Environments and overrides</h3>
+<p>Tests name connections, never orgs. An environment decides which org and user those names mean, so the same test runs on dev, UAT or production without changes. Pick the environment with the <b>Run target</b> pill at the top of Studio, or <code>--env</code> on the command line.</p>
+<div class="code" data-lang="yaml"><pre><code><span class="cm"># environments/uat.yaml</span>
+name: uat
+connections:
+  AdminDev: AdminDev
+overrides:
+  AdminDev:
+    username: qa.admin@uat.example
+    loginUrl: https://test.salesforce.com</code></pre></div>
+<p>Edit overrides in Studio with <span class="ui">Connections → Per environment</span>. Allowed keys are the connection's own settings (username, alias, login URL, client ID, certificate path, callback port, API version). Secrets are never allowed in an environment file.</p>
+
+<!-- 5 -->
+<h2 id="metadata"><span class="sec-num">5.</span>Metadata<a class="anchor" href="#metadata">#</a></h2>
+<p>SaralAutomation reads the org's metadata (objects, fields and their types, picklist values, record types, page layouts, Lightning pages and Dynamic Forms, compact layouts, actions, apps, LWC, Aura and Visualforce) and caches it on your computer per org. Steps name fields by API name from this cache, and the run finds them on the page from it.</p>
+<div class="table-wrap"><table>
+  <tr><th>Sync mode</th><th>What it does</th><th>Use it</th></tr>
+  <tr><td class="ui">Reconnect only</td><td>Gets a new session and keeps the cache.</td><td>After a sign-in expired.</td></tr>
+  <tr><td class="ui">Sync changed</td><td>Reads only what changed since the last sync.</td><td>After every deployment or admin change.</td></tr>
+  <tr><td class="ui">Sync all</td><td>Rebuilds the cache.</td><td>The first time, or when something looks wrong.</td></tr>
+</table></div>
+<p>In the <b>Metadata Explorer</b>, search objects and fields (type <code>Lead Status</code> or <code>Lead.Status</code>), see a field's label, API name, type, picklist values and whether it's required, drag a field onto a page section of a test to add a step, and use <span class="ui">Find Usages</span> to see which tests use it.</p>
+<div class="tip"><strong>After every deployment</strong><p>Run <span class="ui">Sync Metadata → Sync changed</span> (or <code>saral sync-metadata --connection &lt;name&gt; --mode changed</code>) so new fields and picklist values are known before you record or run.</p></div>
+
+<!-- 6 -->
+<h2 id="recording"><span class="sec-num">6.</span>Recording tests<a class="anchor" href="#recording">#</a></h2>
+
+<h3 id="new-test">Create a test</h3>
+<ol class="steps-list">
+  <li>Choose <span class="ui">+</span> (New test) in the Explorer.</li>
+  <li>Enter a name and folder, pick the connection and the Salesforce <b>App</b> (Sales, Service or a custom app), and optionally a <b>Start page</b> (an object's New form, list view or a record).</li>
+  <li>Keep <span class="ui">Launch Saral Recorder</span> ticked and choose <span class="ui">Create</span>.</li>
+</ol>
+<p>The browser opens on the left, already signed in, on your start page. The Saral Recorder docks on the right. The test already has its first steps: connect, go to the app, go to the start page. To add steps to an existing test later, select it and choose <span class="ui">Record</span> (<kbd>R</kbd>), or right-click it and choose <span class="ui">Continue recording</span>.</p>
+
+<h3 id="right-click">Right-click to add steps</h3>
+<div class="table-wrap"><table>
+  <tr><th>Menu item</th><th>What it does</th></tr>
+  <tr><td class="ui">Set value…</td><td>Opens a small popover beside the field: type the value or pick it (picklist, checkbox, date).</td></tr>
+  <tr><td class="ui">Assert value…</td><td>Opens the popover filled with the value the field shows now. Change it if you expect something else, and choose the comparison.</td></tr>
+  <tr><td class="ui">Click</td><td>Records a click on a button, link, tab or action. Clicking an app tab records a <em>Go to</em> step for that object.</td></tr>
+  <tr><td class="ui">Open in Recorder</td><td>Opens the full step card: field, action, value, and under <em>Advanced</em> the Location, Element, Action, Timing and Behaviour sections.</td></tr>
+  <tr><td class="ui">Check page layout</td><td>Adds a step that checks the record page's sections and fields.</td></tr>
+</table></div>
+
+<h3 id="save-and-run">Save &amp; Run or Save step</h3>
+<ul>
+  <li><b>Save &amp; Run</b> (<kbd>Enter</kbd>) adds the step and runs it on the page at once, so the browser moves forward with your test. The step gets a ✓ or ✗. Use this almost always.</li>
+  <li><b>Save step</b> only adds it. Use it when the page is already in the right state or the step must not run yet.</li>
+</ul>
+<p>A badge on the page names what was captured (<code>Last Name · Set</code>), and numbered markers show which fields already have steps. When the value you type is the value of a variable (a test input, a value an earlier step stored), the popover offers <code>{LeadName}</code> instead of the text.</p>
+
+<h3 id="what-it-recognises">What the Recorder recognises, with no locators to write</h3>
+<div class="table-wrap"><table>
+  <tr><th>Tier</th><th>Covers</th><th>Stored as</th></tr>
+  <tr><td class="ui">1. Metadata</td><td>Fields on forms and Dynamic Forms, the record header and highlights panel, the path, record actions, record tabs, related lists.</td><td>Object + field API name, or action/tab name.</td></tr>
+  <tr><td class="ui">2. Standard Salesforce UI</td><td>Toasts, the "We hit a snag" error dialog, modals, cards, sections and Lightning base components. Asserting a message adds a <b>Check Salesforce message</b> step.</td><td>Role and label inside its container.</td></tr>
+  <tr><td class="ui">3. Smart locator</td><td>Anything else, such as custom LWC and managed-package components.</td><td>Up to three locators by role, label, stable attribute or text. Never record IDs, values or positions.</td></tr>
+</table></div>
+
+<h3 id="where-steps-go">Where new steps go</h3>
+<ul>
+  <li>After the <b>selected</b> step, or after the step you recorded last.</li>
+  <li>If the selected step is a page section (UI Page Context) for the same page, at its end.</li>
+  <li>On a different page, Studio starts a new page section after the current one.</li>
+  <li>With nothing selected (<kbd>Esc</kbd>), at the end of the test.</li>
+</ul>
+<p>The Recorder header shows <b>Recording</b> or <b>Paused</b> (click to pause the highlight and right-click menu), <span class="ui">Run test</span>, <span class="ui">Finish</span> (saves, stops, closes the browser and returns to Studio) and a <span class="ui">⋯</span> menu with Run from here, Variables, Status history, Undock, Open in Studio and Close.</p>
+
+<h3 id="saving-records">Saving records and capturing their ids</h3>
+<p>After a click on <b>Save</b>, SaralAutomation waits for a clear outcome: a success toast, the record id in the address, or the record header with no form open. A page error or a field error counts as a failed save, with the messages. To keep the new record's id for later steps, store it in a variable on the Save step (its <code>saveTo</code> setting, for example <code>LeadId</code>). If no id can be captured, the step fails and names the variable, rather than passing silently. The latest saved id is also in <code>{LastRecordId}</code>.</p>
+
+<h3 id="expect-error">A Save that must fail (negative tests)</h3>
+<p>To test a required field or a validation rule, the Save has to be refused. Select the Save step and tick <span class="ui">Expect an error</span>, in the step form or in the Recorder. The step then passes when Salesforce shows an error, and fails when the record is saved or Salesforce does not answer. Optionally fill <span class="ui">Error text contains</span> with part of the message (case doesn't matter; expressions work).</p>
+<div class="code" data-lang="yaml"><pre><code>flags:
+  expectSaveError: true
+expectedError: Contract Signed Date is required</code></pre></div>
+<p>Asserting the "We hit a snag" dialog right after a recorded Save marks that Save as <em>Expect an error</em> for you.</p>
+
+<!-- 7 -->
+<h2 id="editing"><span class="sec-num">7.</span>Editing tests<a class="anchor" href="#editing">#</a></h2>
+<ul>
+  <li><b>Step tree:</b> select (<kbd>Ctrl</kbd>/<kbd>Shift</kbd>), drag or <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> to move, group and ungroup, clone, disable (<kbd>Ctrl</kbd>+<kbd>/</kbd>), delete (<kbd>Del</kbd>), rename (<kbd>F2</kbd>), undo and redo (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>). <span class="ui">Save</span> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes the file.</li>
+  <li><b>Step Library:</b> choose <span class="ui">Add step</span> or press <kbd>Insert</kbd>, search by name or group, and pick a step type. It goes after the selected step, or inside it for containers.</li>
+  <li><b>Properties:</b> every step has a form (<kbd>F4</kbd>). Advanced users can <span class="ui">Edit as YAML</span>.</li>
+  <li><b>Metadata Explorer beside the steps:</b> drag a field onto a page section to add a Set step for it.</li>
+  <li><b>Re-run Step</b> loads an existing step into the Recorder, lets you change it, and replaces and runs it in the same browser.</li>
+  <li><b>Run from here</b> runs the selected step and every step after it, in the Recorder's browser as you left it.</li>
+  <li><b>Test settings</b> (editor toolbar) holds parameters, inputs and outputs, data source, error mode, setup and teardown tests, cleanup, linked issues and evidence.</li>
+</ul>
+<p><b>Test error mode</b> decides what happens after a failed step: <code>skip</code> the remaining steps (default), <code>continue</code> with them (the test still fails), or <code>inherit</code> the run's setting.</p>
+
+<!-- 8 -->
+<h2 id="steps"><span class="sec-num">8.</span>Step reference<a class="anchor" href="#steps">#</a></h2>
+<p>Every step type is in the Step Library. The Recorder adds most UI steps for you; add the rest from the Library.</p>
+
+<h3 id="steps-ui">Browser and UI</h3>
+<div class="table-wrap"><table>
+  <tr><th>Step</th><th>What it does</th></tr>
+  <tr><td class="ui">UI Connect</td><td>Opens the browser signed in with a connection.</td></tr>
+  <tr><td class="ui">UI Navigate</td><td>Goes to an app, an object's New form, list view or a record, or an address.</td></tr>
+  <tr><td class="ui">UI Page Context</td><td>A page section: declares the page its child steps act on and checks that page is showing.</td></tr>
+  <tr><td class="ui">UI Action</td><td>Set, Assert, Click, Clear, Hover, Upload and more, on a field or element.</td></tr>
+  <tr><td class="ui">Fill Fields</td><td>Sets every field whose API name or label matches a column of a data row.</td></tr>
+  <tr><td class="ui">Check Salesforce message</td><td>Checks a toast, the error dialog or a field error.</td></tr>
+  <tr><td class="ui">Handle Dialog</td><td>Accepts or dismisses a browser dialog.</td></tr>
+  <tr><td class="ui">UI Window</td><td>Switches to the main or newest window, closes one, or maximises the viewport.</td></tr>
+  <tr><td class="ui">Console Tab / Close Console Tabs</td><td>Opens, switches or closes workspace tabs and sub-tabs in console apps.</td></tr>
+  <tr><td class="ui">Check Page Layout</td><td>Compares the record page's sections and fields (order, required, read-only) with the metadata or a baseline file.</td></tr>
+  <tr><td class="ui">Capture Page Layout</td><td>Saves the record page's layout as a baseline file or a variable.</td></tr>
+</table></div>
+
+<h3 id="steps-logic">Logic</h3>
+<div class="table-wrap"><table>
+  <tr><th>Step</th><th>What it does</th></tr>
+  <tr><td class="ui">Group</td><td>Groups steps under a name.</td></tr>
+  <tr><td class="ui">If / Else if / Else</td><td>Runs steps when an expression is true.</td></tr>
+  <tr><td class="ui">For Each</td><td>Runs its steps once per item of a list, a SOQL query's rows or a data file.</td></tr>
+  <tr><td class="ui">While</td><td>Repeats while an expression is true.</td></tr>
+  <tr><td class="ui">Switch / Case</td><td>Picks steps by value.</td></tr>
+  <tr><td class="ui">Break, Fail, Finally</td><td>Leaves a loop, fails the test with a message, or runs steps whatever happened.</td></tr>
+  <tr><td class="ui">Sleep, Wait until</td><td>Waits a fixed time, or polls an expression until it is true.</td></tr>
+</table></div>
+
+<h3 id="steps-data">Data</h3>
+<div class="table-wrap"><table>
+  <tr><th>Step</th><th>What it does</th></tr>
+  <tr><td class="ui">Set Values</td><td>Sets variables from expressions.</td></tr>
+  <tr><td class="ui">Assert</td><td>Checks an expression or a variable.</td></tr>
+  <tr><td class="ui">List Compare</td><td>Compares two lists of records, in any order or in order.</td></tr>
+  <tr><td class="ui">Read File</td><td>Reads a text file or an http(s) address.</td></tr>
+  <tr><td class="ui">Write Excel</td><td>Replaces, appends or updates rows of a sheet.</td></tr>
+</table></div>
+
+<h3 id="steps-salesforce">Salesforce API</h3>
+<div class="table-wrap"><table>
+  <tr><th>Step</th><th>What it does</th></tr>
+  <tr><td class="ui">Salesforce Create</td><td>Creates a record. It is deleted by cleanup when the test ends.</td></tr>
+  <tr><td class="ui">Salesforce Read</td><td>Reads one record by id and can assert field values.</td></tr>
+  <tr><td class="ui">Salesforce Update / Delete</td><td>Changes or deletes a record.</td></tr>
+  <tr><td class="ui">Salesforce Query</td><td>Runs SOQL; the rows are ready for For Each and Assert.</td></tr>
+  <tr><td class="ui">Apex Execute</td><td>Runs anonymous Apex and can read back its debug log.</td></tr>
+  <tr><td class="ui">Bulk Load</td><td>Inserts, updates, upserts or deletes many records with the Bulk API 2.0.</td></tr>
+  <tr><td class="ui">Convert Lead</td><td>Converts a Lead and returns the new Account, Contact and Opportunity ids.</td></tr>
+  <tr><td class="ui">Approval</td><td>Submits a record for approval, or approves or rejects its pending work item.</td></tr>
+  <tr><td class="ui">Register Cleanup</td><td>Adds a record made in the UI to the test's cleanup list.</td></tr>
+</table></div>
+
+<h3 id="steps-reuse">Reuse, code and other systems</h3>
+<div class="table-wrap"><table>
+  <tr><th>Step</th><th>What it does</th></tr>
+  <tr><td class="ui">Call Test</td><td>Runs a reusable test with inputs and copies back its outputs.</td></tr>
+  <tr><td class="ui">Code step</td><td>Runs your own TypeScript or JavaScript. See <a href="#code-steps">Code steps</a>.</td></tr>
+  <tr><td class="ui">REST Request</td><td>Calls a REST service or the Salesforce REST API.</td></tr>
+  <tr><td class="ui">Database Query / Execute</td><td>Reads or changes a PostgreSQL database.</td></tr>
+  <tr><td class="ui">Wait for Email / Send Email</td><td>Waits for and reads an email, or sends one.</td></tr>
+  <tr><td class="ui">Download File</td><td>Gets a file from a click, a Salesforce record or an address.</td></tr>
+  <tr><td class="ui">Read PDF or Word / Compare PDF or Word</td><td>Reads text and tables, or compares with a baseline.</td></tr>
+</table></div>
+<p>Every step has a <b>Behaviour</b> section (screenshot setting, continue on failure, retries, store the result in a variable) and a <b>Timing</b> section (waits before and after, timeout).</p>
+
+<!-- 9 -->
+<h2 id="variables"><span class="sec-num">9.</span>Variables and expressions<a class="anchor" href="#variables">#</a></h2>
+<p>Write a variable in braces anywhere a value is expected: <code>{LeadName}</code>. A field of a record is <code>{Account.Name}</code>; an item of a list is <code>{rows.0.Status}</code>. A text that is exactly one expression keeps its type, so <code>'{Total}'</code> stays a number.</p>
+<div class="table-wrap"><table>
+  <tr><th>Where values come from</th><th>Example</th></tr>
+  <tr><td>Test parameters and reusable-test inputs</td><td><code>{LastName}</code></td></tr>
+  <tr><td>Values a step stored (store result, Save values, outputs)</td><td><code>{LeadId}</code>, <code>{OrderId}</code></td></tr>
+  <tr><td>The last saved record</td><td><code>{LastRecordId}</code></td></tr>
+  <tr><td>The current data row</td><td><code>{DataRow}</code>, <code>{DataRowNumber}</code>, or a column by name</td></tr>
+  <tr><td>Environment variables and password variables</td><td><code>{BaseUrl}</code>, <code>{LeadPortal}</code> (masked)</td></tr>
+</table></div>
+<p>Functions include <code>UniqueId()</code>, <code>DateAdd</code>, <code>DateFormat</code>, <code>DateParse</code>, <code>NumberFormat</code>, <code>Round</code>, <code>StringReplace</code>, <code>StringTrim</code>, <code>RegexMatch</code>, <code>Count</code>, <code>IsSorted</code>, <code>Not</code>, <code>EnvironmentName</code> and <code>TestCaseName</code>. The <b>Variables</b> panel shows every variable of a paused or finished run, with password variables masked.</p>
+
+<!-- 10 -->
+<h2 id="data-driven"><span class="sec-num">10.</span>Data-driven tests<a class="anchor" href="#data-driven">#</a></h2>
+<p>Run the same flow with many inputs: the test runs once per row of a file, and each row gets its own result in the report.</p>
+<ol class="steps-list">
+  <li>Put an <code>.xlsx</code>, <code>.csv</code> or <code>.json</code> file in <code>data/</code>, with one column per value and one row per case.</li>
+  <li>Open <span class="ui">Test settings → Data source</span> and choose the file, and for Excel the sheet. Optionally set a <b>range</b> (A1 notation, header row first) and a <b>filter</b> expression on the columns.</li>
+  <li>Use the column names as variables in your steps: <code>{LastName}</code>, <code>{Company}</code>. Fill Fields can set all matching fields from <code>{DataRow}</code> in one step.</li>
+  <li>Run. By default one browser is shared by all rows (<code>session: shared</code>).</li>
+</ol>
+<div class="code" data-lang="csv"><pre><code>LastName,Company,Industry,Rating
+DEMO_Sharma,DEMO_Acme Textiles,Apparel,Hot
+DEMO_Iyer,DEMO_Nova Health,Healthcare,Warm</code></pre></div>
+<p>In a Test Plan, a Test Instance can pick only some rows with a row filter, for example one row for a smoke run.</p>
+
+<!-- 11 -->
+<h2 id="reusable"><span class="sec-num">11.</span>Reusable tests and cleanup<a class="anchor" href="#reusable">#</a></h2>
+<h3 id="reusable-tests">Reusable tests</h3>
+<p>Build common flows once (create a Lead, log in to a portal) and call them from other tests.</p>
+<ol class="steps-list">
+  <li>Open the test's <span class="ui">Test settings</span>, tick <b>Reusable</b>, and under <b>Inputs and outputs</b> add inputs (name, type, default, required) and outputs.</li>
+  <li>Use the inputs as variables in its steps. Set outputs from stored values.</li>
+  <li>In another test, add a <b>Call Test</b> step (or drag the test onto the step tree), fill the inputs and map the outputs to variables. <code>session: shared</code> reuses the caller's signed-in browser.</li>
+</ol>
+<p>Renaming or deleting an input updates every Call Test step and step definition that uses it, in one undoable change.</p>
+<h3 id="setup-teardown">Setup, teardown and cleanup</h3>
+<ul>
+  <li><b>Setup and teardown tests</b> run before and after a test or a plan; teardown always runs.</li>
+  <li><b>Cleanup</b> (<code>cleanup: auto</code>, the default) deletes records made by Salesforce Create, Bulk Load and Convert Lead, plus ids given to Register Cleanup, in reverse order when the test or data row ends.</li>
+  <li>Prefix test data (for example <code>DEMO_</code>) so leftovers are easy to find after a stopped run.</li>
+</ul>
+
+<!-- 12 -->
+<h2 id="features"><span class="sec-num">12.</span>Features (Gherkin)<a class="anchor" href="#features">#</a></h2>
+<p>Features describe tests in sentences everyone on the team can read. Each sentence runs steps you record or build in Studio, so nobody writes code for it.</p>
+<div class="code" data-lang="gherkin"><pre><code>@lead
+Feature: Lead conversion keeps sales data
+
+  @smoke
+  Scenario Outline: A converted Lead keeps Industry and Rating
+    Given I create a Lead "&lt;LastName&gt;" for "&lt;Company&gt;" in "&lt;Industry&gt;" rated "&lt;Rating&gt;"
+    When I convert the Lead
+    Then the Account has Industry "&lt;Industry&gt;" and Rating "&lt;Rating&gt;"
+
+    Examples:
+      | LastName    | Company            | Industry   | Rating |
+      | DEMO_Sharma | DEMO_Acme Textiles | Apparel    | Hot    |
+      | DEMO_Iyer   | DEMO_Nova Health   | Healthcare | Warm   |</code></pre></div>
+<h3 id="write-feature">Write a feature</h3>
+<ol class="steps-list">
+  <li>In the Explorer, choose <span class="ui">+ → Feature…</span> and name it. Files live in <code>features/</code>.</li>
+  <li>Write scenarios. After Given, When or Then, Studio suggests the project's phrases.</li>
+  <li>A line no phrase matches is underlined and listed under <b>To do</b>. Choose <span class="ui">Create step definition</span>, or <span class="ui">Record definition</span> to record its steps at once.</li>
+  <li>Choose <span class="ui">Run feature</span>, or the run button beside one scenario.</li>
+</ol>
+<h3 id="step-definitions">Step definitions</h3>
+<p>A step definition is a phrase and the steps it runs, in <code>steps/*.steps.yaml</code>. You edit its steps like a test. Usually it is one Call Test step.</p>
+<div class="table-wrap"><table>
+  <tr><th>In a phrase</th><th>Matches</th></tr>
+  <tr><td><code>{string}</code></td><td>Text in quotes, such as <code>"Acme"</code></td></tr>
+  <tr><td><code>{int}</code>, <code>{float}</code></td><td>A number</td></tr>
+  <tr><td><code>{word}</code></td><td>One word</td></tr>
+  <tr><td><code>{}</code></td><td>Anything</td></tr>
+  <tr><td><code>lead(s)</code>, <code>is/are</code></td><td>An optional part, or a choice</td></tr>
+</table></div>
+<p>Each placeholder has a parameter name, used as a variable in the steps. Variables a step stores are available to the later lines of the same scenario. A data table under a line is in <code>{DataTable}</code>, a doc string in <code>{DocString}</code>.</p>
+<p>Scenario Outlines run once per Examples row. Tags work in plans and the CLI without the <code>@</code>. When scenarios run, <code>cucumber.json</code> is written too. <span class="ui">Validate Project</span> and <code>saral validate</code> list lines with no matching phrase.</p>
+
+<!-- 13 -->
+<h2 id="code-steps"><span class="sec-num">13.</span>Code steps<a class="anchor" href="#code-steps">#</a></h2>
+<p>Use a Code step for what no other step does, such as a calculation or a check over many records. Each one has two files with the same name in <code>code/</code>: a YAML file that declares inputs and outputs, and the <code>.ts</code> or <code>.js</code> function.</p>
+<div class="code" data-lang="typescript"><pre><code>// code/LeadScore.ts
+export default async function run({ inputs, sf, assert }: CodeApi&lt;'LeadScore'&gt;) {
+  const [lead] = await sf.query(`SELECT Company FROM Lead WHERE Id = '${inputs.LeadId}'`);
+  assert(lead, 'The Lead is not there');
+  return { Score: lead.Company.length * 10 };
+}</code></pre></div>
+<ol class="steps-list">
+  <li>In the Explorer, choose <span class="ui">+ → Code file…</span>. Studio makes both files.</li>
+  <li>Declare <b>Inputs and outputs</b> (text, number, boolean, record, list, any).</li>
+  <li>Write the function. The editor knows your inputs, outputs and the API.</li>
+  <li>Add a <b>Code step</b> from the Step Library; its form has a field per input and output.</li>
+</ol>
+<div class="table-wrap"><table>
+  <tr><th>API</th><th>What it does</th></tr>
+  <tr><td><code>inputs</code>, <code>vars.get</code> / <code>vars.set</code></td><td>Declared inputs, and the test's variables</td></tr>
+  <tr><td><code>page</code></td><td>The browser page (Playwright)</td></tr>
+  <tr><td><code>sf.query</code>, <code>sf.create</code>, <code>sf.update</code>, <code>sf.on(connection)</code></td><td>Salesforce data through the step's connection or another one</td></tr>
+  <tr><td><code>services.request</code></td><td>A request through a Web service or Salesforce connection</td></tr>
+  <tr><td><code>db.query</code>, <code>db.execute</code></td><td>Database rows and changes, with values as <code>$1</code>, <code>$2</code></td></tr>
+  <tr><td><code>email.waitFor</code>, <code>email.send</code></td><td>Email</td></tr>
+  <tr><td><code>documents.download</code>, <code>.read</code>, <code>.compare</code></td><td>Files, PDF and Word</td></tr>
+  <tr><td><code>log</code>, <code>assert</code>, <code>screenshot</code></td><td>Log (secrets masked), fail the step, add a screenshot</td></tr>
+</table></div>
+<p>Each Code step runs in its own process, with a time limit (30 s by default) and a memory limit (512 MB), so a crash or endless loop fails only that step. The code never gets a password or token: requests go through the run, which signs in.</p>
+<div class="warn"><strong>Trust before code runs</strong><p>Code is not sandboxed; it can do what you can do on your computer. Studio asks before a project's code runs for the first time, and again when files in <code>code/</code>, <code>package.json</code> or the lockfile change outside Studio. Withdraw trust with <span class="ui">Project menu → Trust code…</span>. In CI, <code>saral run</code> needs <code>--trust-code</code> or <code>SARAL_TRUST_CODE=1</code>; turn it on only for repositories whose changes are reviewed.</p></div>
+
+<!-- 14 -->
+<h2 id="locators"><span class="sec-num">14.</span>Locators and page objects<a class="anchor" href="#locators">#</a></h2>
+<p>For Salesforce fields, a step stores the object and field API name and the page it is on, never a selector. At run time SaralAutomation finds the field from the org's metadata, so a test still passes when a field moves, a section is renamed or a label changes.</p>
+<h3 id="self-healing">Self-healing</h3>
+<p>Smart locators and page-object elements keep several locators in order. If the first stops matching and a fallback works, the run passes, the Run view and report say <b>Locator healed</b>, and Studio offers <span class="ui">Update locator</span>.</p>
+<h3 id="page-objects">Page objects</h3>
+<p>Page objects are YAML files that name the elements and tables of pages the metadata doesn't describe: Visualforce, Experience Cloud, external web pages and custom components. They hold only locators, never code.</p>
+<ul>
+  <li>From a Smart locator step, choose <span class="ui">Save to page object</span> to reuse the element in other tests; Studio suggests the file and element name.</li>
+  <li>The page object editor has a form and a source view: add or remove elements and tables, rank locators, find usages, and rename or move elements with every test updated.</li>
+  <li>Locator kinds: id, label, text, css, xpath, js and shadow path.</li>
+</ul>
+<h3 id="layout-checks">Layout checks</h3>
+<p><b>Check Page Layout</b> reads the record page's sections and fields (order, required, read-only) and compares them with the layout in the Metadata Cache, a baseline file or a variable. <b>Capture Page Layout</b> saves the current layout as a baseline. Use them to catch unintended layout changes after a deployment.</p>
+
+<!-- 15 -->
+<h2 id="other-systems"><span class="sec-num">15.</span>Testing other systems<a class="anchor" href="#other-systems">#</a></h2>
+<p>A Salesforce test can also check what happened outside Salesforce: the order in a web service, the row in a database, the email with a code, the quote as a PDF. These steps work in tests, step definitions, Studio and <code>saral run</code>.</p>
+<div class="table-wrap"><table>
+  <tr><th>To</th><th>Connection</th><th>Steps</th></tr>
+  <tr><td>Call a REST service</td><td>Web service, or a Salesforce connection</td><td>REST Request</td></tr>
+  <tr><td>Read or change a PostgreSQL database</td><td>Database</td><td>Database Query, Database Execute</td></tr>
+  <tr><td>Read and send email</td><td>Email (Gmail, Outlook / Microsoft 365)</td><td>Wait for Email, Send Email</td></tr>
+  <tr><td>Get a file and check a PDF or Word file</td><td>None, Salesforce or Web service</td><td>Download File, Read PDF or Word, Compare PDF or Word</td></tr>
+</table></div>
+<p>These steps have <b>Checks</b> and <b>Save values</b>. All checks run; the first failure is shown with its expected and actual value. After a run, select the step to see what it sent and received, with secrets shown as <code>***</code>.</p>
+
+<h3 id="rest">REST Request</h3>
+<div class="code" data-lang="yaml"><pre><code><span class="cm"># connections/Orders.yaml</span>
+name: Orders
+auth: webService
+baseUrl: https://api.example.com/v1
+signIn: { kind: bearer }   <span class="cm"># none, basic, bearer, apiKey, oauthClientCredentials</span>
+
+<span class="cm"># a step</span>
+- type: restRequest
+  connection: Orders
+  method: POST
+  path: /orders
+  body: { kind: json, json: { customer: '{AccountName}', total: '{Total}' } }
+  checks:
+    - { source: status, expected: '201' }
+    - { source: jsonPath, path: $.status, expected: new }
+    - { source: time, op: lessThan, expected: '2000' }
+  save:
+    - { source: jsonPath, path: $.id, as: OrderId }</code></pre></div>
+<ul>
+  <li>Body kinds: none, json, form, multipart (with project files) and text. A 404 doesn't fail the step by itself: check the status.</li>
+  <li>On a Salesforce connection, the request uses the connection's session; start the path with <code>/services/…</code>.</li>
+  <li>The sign-in goes only to the connection's own host. A sign-in header typed into a file is refused.</li>
+</ul>
+
+<h3 id="database">Database (PostgreSQL)</h3>
+<div class="code" data-lang="yaml"><pre><code>name: Erp
+auth: database
+engine: postgres
+host: erp-db.example.com
+port: 5432
+database: erp
+username: qa_reader
+tls: verify
+readOnly: true        <span class="cm"># Database Execute won't run on it</span>
+
+- type: dbQuery
+  connection: Erp
+  sql: SELECT id, status FROM orders WHERE account = {AccountName}
+  checks: [{ source: rowCount, expected: '1' }, { source: cell, column: status, expected: new }]
+  options: { saveTo: rows }</code></pre></div>
+<ul>
+  <li>Install the driver once per computer: <span class="ui">Install driver</span> beside the connection, or <code>saral drivers install postgres</code>.</li>
+  <li>Each <code>{expression}</code> is sent as a bound value, never pasted into the SQL. Write it without quotes.</li>
+  <li>Database Query runs read-only and returns records for For Each and Assert. Database Execute changes data; add <code>RETURNING id</code> to get values back, and clean up what a test adds.</li>
+</ul>
+
+<h3 id="email">Email</h3>
+<p><b>Gmail with an app password</b> is the quickest: the account needs 2-Step Verification; create the password under <span class="ui">Google Account → Security → 2-Step Verification → App passwords</span> and enter it in the connection. Gmail with OAuth and <b>Outlook / Microsoft 365</b> (through Microsoft Graph with your own Entra app registration) are also supported.</p>
+<div class="code" data-lang="yaml"><pre><code>- type: waitForEmail
+  connection: Inbox
+  subject: '{Tag}'          <span class="cm"># filter on something only this test sends</span>
+  save:
+    - { source: code, as: Code }                 <span class="cm"># 4 to 8 digits, or your own pattern</span>
+    - { source: link, path: confirm, as: Link }  <span class="cm"># first link with this text or address</span>
+    - { source: attachment, path: .pdf, as: File }</code></pre></div>
+<ul>
+  <li>Wait for Email checks every 5 seconds until its timeout (120 s) for the newest matching email since the test started. Nothing in the mailbox is changed, and links are never opened for you.</li>
+  <li>Use it for Flow email alerts, approval requests, case auto-responses, welcome and verification emails, and Experience Cloud sign-up codes. Send Email can trigger Email-to-Case.</li>
+</ul>
+<div class="warn"><strong>Use a mailbox made for tests</strong><p>The text of emails a test reads, including any codes, appears in run results and reports.</p></div>
+
+<h3 id="documents">Files, PDF and Word</h3>
+<ul>
+  <li><b>Download File</b> gets a file right after the click that starts a download, the newest file on a Salesforce record, or a file from an address. The variable holds a File value: <code>{File}</code>, <code>{File.name}</code>, <code>{File.size}</code>.</li>
+  <li><b>Read PDF or Word</b> reads text (all or some pages) and tables; check text, page count or a table cell found by its column heading and row text. Scanned PDFs have no text, and the step says so.</li>
+  <li><b>Compare PDF or Word</b> compares the text line by line with a baseline in <code>data/</code>, with ignore patterns for dates and numbers. Fonts, colours and pictures are not compared.</li>
+</ul>
+<p>Behind a proxy, REST, downloads, Gmail OAuth, Microsoft Graph, Jira, Slack and the driver download use the project's proxy profile. Not included yet: SOAP/WSDL, MySQL, SQL Server, Oracle and Zephyr.</p>
+
+<!-- 16 -->
+<h2 id="running"><span class="sec-num">16.</span>Running and debugging<a class="anchor" href="#running">#</a></h2>
+<h3 id="run-studio">Run from Studio</h3>
+<ul>
+  <li><span class="ui">Run</span> (<kbd>F5</kbd>) runs the open test. <span class="ui">Debug</span> (<kbd>Shift</kbd>+<kbd>F5</kbd>) is under the arrow beside Run. Choose the environment with the Run target pill, and the browser: Chromium, Chrome, Edge or Firefox, visible or headless.</li>
+  <li>Run a folder from its right-click menu, or several tests with <kbd>Ctrl</kbd>+click and <span class="ui">Run selected</span>.</li>
+  <li>The run panel has <b>Steps</b> (each step's result and time), <b>Console</b> (the run's log) and <b>Evidence</b> (video and trace).</li>
+  <li><span class="ui">Run options</span> switch screenshots on failure, video and trace for the next runs only.</li>
+</ul>
+<h3 id="run-recorder">Run from the Recorder</h3>
+<ul>
+  <li><span class="ui">Run test</span> runs the whole test in the Recorder's browser. Turn on <b>Fresh browser</b> (⋯ menu) to use a new one.</li>
+  <li><span class="ui">Run from here</span> runs the selected step and everything after it on the page as you left it. If the browser is on a different page than the step needs, the Recorder offers <span class="ui">Run whole test instead</span>.</li>
+</ul>
+<h3 id="failures">When a run fails</h3>
+<p>The panel opens on <b>Failure</b>: the step that failed, its plain-English error, Expected vs Actual and the screenshot. From there:</p>
+<ul>
+  <li><span class="ui">Use actual value</span> puts the value the page showed into the step, if that value is the right one (one undo).</li>
+  <li><span class="ui">Debug from step</span> starts again at the failed step and pauses there.</li>
+  <li><span class="ui">Create bug…</span> previews a Jira issue with the summary, steps, error and screenshot; nothing is sent until you press Create bug.</li>
+  <li><span class="ui">Open report</span> opens the HTML report.</li>
+</ul>
+<h3 id="debugger">The debugger</h3>
+<p>Click the dot before a step to set a <b>breakpoint</b>. While paused: <span class="ui">Continue</span>, <span class="ui">Step over</span> (a container or Call Test runs as one step), <span class="ui">Step into</span>, <span class="ui">Run to here</span> and <span class="ui">Pause</span>. <b>Pause on failure</b> stops after a failed step. The <b>Variables</b> panel shows every variable's name, scope and value.</p>
+
+<!-- 17 -->
+<h2 id="reports"><span class="sec-num">17.</span>Evidence and reports<a class="anchor" href="#reports">#</a></h2>
+<h3 id="evidence">Evidence</h3>
+<div class="table-wrap"><table>
+  <tr><th>Evidence</th><th>Options</th><th>Default</th></tr>
+  <tr><td>Screenshots</td><td>Never, On failure, Always, Before &amp; after</td><td>On failure</td></tr>
+  <tr><td>Video</td><td>Off, On failure, Always</td><td>Off</td></tr>
+  <tr><td>Trace</td><td>Off, On failure, Always</td><td>On failure</td></tr>
+</table></div>
+<p>Set evidence per test (<span class="ui">Test settings → Evidence</span>), per plan (plan editor), per project (<span class="ui">Project menu → Evidence</span>), for the next runs (<span class="ui">Run options</span>, or CLI flags) and per step (Behaviour, screenshots only). The most specific setting wins: step, then this run, then test, then plan, then project, then defaults.</p>
+<h3 id="report-formats">Reports</h3>
+<p>Each run writes its reports into <code>results/</code>:</p>
+<div class="table-wrap"><table>
+  <tr><th>Format</th><th>For</th></tr>
+  <tr><td><code>report.html</code></td><td>People: summary, environment and browser, every test and step with timing, errors, the failure screenshot first, step thumbnails, embedded video, trace link, data-row results and record ids.</td></tr>
+  <tr><td><code>junit.xml</code></td><td>CI systems' test tabs.</td></tr>
+  <tr><td><code>report.json</code>, <code>results.csv</code></td><td>Your own tools and spreadsheets.</td></tr>
+  <tr><td><code>cucumber.json</code></td><td>Tools that read Cucumber results (written when scenarios ran).</td></tr>
+</table></div>
+<p>Tests that pass only on retry are reported as <b>flaky</b>, separately from failures. Tests over their SLA are flagged <b>SLA breach</b> without failing. In Studio's <b>Runs</b> list: <span class="ui">Open report</span>, <span class="ui">Open folder</span>, <span class="ui">Compare runs</span> (fixed, broke, same, added, removed) and <span class="ui">Consolidate reports</span> (several runs in one report, newest result per test).</p>
+
+<!-- 18 -->
+<h2 id="plans"><span class="sec-num">18.</span>Test Plans<a class="anchor" href="#plans">#</a></h2>
+<p>A Test Plan is a named selection of tests with run settings. It is what you run before and after a deployment, and what CI runs with <code>saral run --plan &lt;name&gt;</code>.</p>
+<ol class="steps-list">
+  <li>Choose <span class="ui">New test plan</span> in the Explorer and name it, for example <code>smoke</code> or <code>regression</code>.</li>
+  <li>Add tests, folders and features. Group them in <b>Plan Folders</b>, whose settings (environment, browser, retries) apply to the tests inside.</li>
+  <li>Add a test as a <b>Test Instance</b> to give it its own settings or a <b>row filter</b>. The same test can appear several times.</li>
+  <li>Set environment, browser, <b>workers</b> (tests in parallel), retries, <b>Test Cycles</b> (extra passes over failed tests), tags, SLAs, setup and teardown tests, evidence and notifications.</li>
+  <li><span class="ui">Save plan</span>, then <span class="ui">Run plan</span>.</li>
+</ol>
+<div class="table-wrap"><table>
+  <tr><th>Typical plan</th><th>Contents</th><th>Settings</th></tr>
+  <tr><td><code>smoke</code></td><td>A few key flows, one data row each</td><td>1 worker, no retries; run after every deployment, including production</td></tr>
+  <tr><td><code>regression</code></td><td>Everything tagged <code>regression</code></td><td>2+ workers, 1 retry, 1 test cycle; run before production deployments</td></tr>
+</table></div>
+<div class="tip"><strong>Workers on small orgs</strong><p>Start with 1 or 2 workers on a Developer Edition or small sandbox; parallel tests on one slow org can time out.</p></div>
+
+<!-- 19 -->
+<h2 id="jira-slack"><span class="sec-num">19.</span>Jira and Slack<a class="anchor" href="#jira-slack">#</a></h2>
+<ul>
+  <li><b>Connect:</b> a <b>Jira</b> connection (Cloud with an API token, or Data Center with a personal access token; project and issue type for new bugs) and a <b>Slack</b> connection (your Slack app's bot token with <code>chat:write</code> and <code>files:write</code>, and the channel ID).</li>
+  <li><b>Link tests to issues</b> in <span class="ui">Test settings → Linked issues</span>, or with the tag <code>@issue:SAL-12</code> on a scenario.</li>
+  <li><b>Send results</b> of a plan: a comment on each linked Jira issue (after every run or only on failure), and a Slack summary with the HTML report attached if you want.</li>
+  <li><b>Create bug…</b> from a failed step, with a preview of exactly what will be sent.</li>
+</ul>
+<p>The CLI sends results when a plan run ends. Studio sends only when you tick <span class="ui">Send results</span> beside <span class="ui">Run plan</span>, so trial runs don't post anything. A message that can't be sent is listed with the run and never fails it. <code>--no-notify</code> sends nothing.</p>
+
+<!-- 20 -->
+<h2 id="cli"><span class="sec-num">20.</span>Command line (<code>saral</code>)<a class="anchor" href="#cli">#</a></h2>
+<p>The <code>saral</code> command runs tests and plans without opening Studio, on your computer, in Docker or in CI. Run it from inside your project folder, or pass <code>--project &lt;dir&gt;</code>.</p>
+<h3 id="cli-commands">Commands</h3>
+<div class="table-wrap"><table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>saral run &lt;tests|features|folders|globs…&gt;</code></td><td>Runs those tests. One scenario: <code>features/lead.feature:12</code></td></tr>
+  <tr><td><code>saral run --plan &lt;name&gt;</code></td><td>Runs <code>plans/&lt;name&gt;.plan.yaml</code></td></tr>
+  <tr><td><code>saral list tests|plans|environments|connections</code></td><td>Lists what the project holds (filter with <code>--plan</code> or <code>--tags</code>)</td></tr>
+  <tr><td><code>saral validate</code> (alias <code>saral lint</code>)</td><td>Checks every project file and reference without running anything</td></tr>
+  <tr><td><code>saral sync-metadata --connection &lt;name&gt; [--mode changed|all|reconnect]</code></td><td>Updates the Metadata Cache</td></tr>
+  <tr><td><code>saral drivers</code> / <code>saral drivers install postgres</code></td><td>Lists or installs database drivers (folder: <code>SARAL_DRIVERS_DIR</code>)</td></tr>
+  <tr><td><code>saral serve [--port 8787]</code></td><td>Starts runs over HTTP: <code>POST /runs</code> with a bearer token from <code>SARAL_TRIGGER_TOKEN</code></td></tr>
+  <tr><td><code>saral --help</code>, <code>saral --version</code></td><td>Help and version</td></tr>
+</table></div>
+<h3 id="cli-options">Run options</h3>
+<div class="table-wrap"><table>
+  <tr><th>Option</th><th>Sets</th><th>Env var</th></tr>
+  <tr><td><code>--project &lt;dir&gt;</code></td><td>Project folder</td><td></td></tr>
+  <tr><td><code>--plan &lt;name&gt;</code></td><td>Test Plan to run</td><td></td></tr>
+  <tr><td><code>--env &lt;name&gt;</code></td><td>Environment</td><td><code>SARAL_ENV</code></td></tr>
+  <tr><td><code>--browser chromium|chrome|edge|firefox</code></td><td>Browser</td><td><code>SARAL_BROWSER</code></td></tr>
+  <tr><td><code>--headless</code> / <code>--headed</code></td><td>Hide or show the browser</td><td><code>SARAL_HEADLESS</code></td></tr>
+  <tr><td><code>--workers &lt;n&gt;</code></td><td>Tests in parallel</td><td><code>SARAL_WORKERS</code></td></tr>
+  <tr><td><code>--retries &lt;n&gt;</code></td><td>Retries for a failed test</td><td><code>SARAL_RETRIES</code></td></tr>
+  <tr><td><code>--cycles &lt;n&gt;</code></td><td>Extra Test Cycles over failed tests</td><td><code>SARAL_CYCLES</code></td></tr>
+  <tr><td><code>--rerun failed|failedAndSkipped</code></td><td>Rerun only those from the last run</td><td></td></tr>
+  <tr><td><code>--tags a,b,!c</code></td><td>Include a or b, exclude c</td><td><code>SARAL_TAGS</code></td></tr>
+  <tr><td><code>--trust-code</code></td><td>Allow the project's Code steps</td><td><code>SARAL_TRUST_CODE=1</code></td></tr>
+  <tr><td><code>--watchdog &lt;ms&gt;</code></td><td>End a test that stops making progress</td><td><code>SARAL_WATCHDOG_MS</code></td></tr>
+  <tr><td><code>--report html,junit,json,csv,cucumber</code></td><td>Report formats (default html, junit, json)</td><td></td></tr>
+  <tr><td><code>--out &lt;dir&gt;</code></td><td>Results folder</td><td></td></tr>
+  <tr><td><code>--cache reuse|refresh|reload</code></td><td>Metadata Cache before the run (default reuse)</td><td></td></tr>
+  <tr><td><code>--cache-dir &lt;dir&gt;</code></td><td>Metadata Cache folder</td><td><code>SARAL_CACHE_DIR</code></td></tr>
+  <tr><td><code>--connection-env &lt;name&gt;</code></td><td>Builds that connection from <code>SARAL_SF_*</code> env vars (CI)</td><td></td></tr>
+  <tr><td><code>--proxy &lt;name&gt;</code></td><td>Uses <code>proxies/&lt;name&gt;.yaml</code></td><td></td></tr>
+  <tr><td><code>--secret ref:key=value</code></td><td>A secret for this run only</td><td><code>SARAL_SECRET_&lt;REF&gt;_&lt;KEY&gt;</code></td></tr>
+  <tr><td><code>--trace</code> / <code>--video onFailure|always|off</code></td><td>Evidence for this run</td><td></td></tr>
+  <tr><td><code>--screenshots never|onFailure|always|beforeAfter</code></td><td>Screenshots for this run</td><td></td></tr>
+  <tr><td><code>--no-notify</code></td><td>Send nothing to Slack, email or Jira</td><td></td></tr>
+</table></div>
+<p>Settings follow this order: CLI flag, then <code>SARAL_*</code> env var, then the plan, then <code>saral.project.yaml</code>.</p>
+<h3 id="cli-examples">Examples</h3>
+<div class="code" data-lang="shell"><pre><code><span class="cm"># One test, browser visible</span>
+saral run tests/regression/Lead_to_Closed_Won.test.yaml --env dev --headed
+
+<span class="cm"># Smoke plan, headless</span>
+saral run --plan smoke --env dev --headless
+
+<span class="cm"># Full regression, 2 in parallel, with reports</span>
+saral run --plan regression --env uat --headless --workers 2 --report html,junit --out results/uat
+
+<span class="cm"># Tests tagged smoke, but not slow ones</span>
+saral run tests --tags smoke,!slow
+
+<span class="cm"># Rerun only what failed last time</span>
+saral run --plan regression --rerun failed
+
+<span class="cm"># Check the project before committing</span>
+saral validate
+
+<span class="cm"># Refresh metadata after a deployment</span>
+saral sync-metadata --connection QADev --mode changed</code></pre></div>
+<h3 id="exit-codes">Exit codes</h3>
+<div class="table-wrap"><table>
+  <tr><th>Code</th><th>Meaning</th></tr>
+  <tr><td><code>0</code></td><td>All tests passed</td></tr>
+  <tr><td><code>1</code></td><td>A test failed</td></tr>
+  <tr><td><code>2</code></td><td>Bad input or validation errors</td></tr>
+  <tr><td><code>3</code></td><td>Could not run (sign-in, browser)</td></tr>
+</table></div>
+
+<!-- 21 -->
+<h2 id="ci"><span class="sec-num">21.</span>CI/CD and deployments<a class="anchor" href="#ci">#</a></h2>
+<p>Run your plans automatically around every deployment. SaralAutomation ships a Docker image definition and ready pipeline templates for GitHub Actions, Azure Pipelines, Jenkins, GitLab CI, CircleCI and Bitbucket Pipelines.</p>
+
+<h3 id="ci-pipeline">A typical deployment pipeline</h3>
+<div class="table-wrap"><table>
+  <tr><th>When</th><th>Where</th><th>What runs</th></tr>
+  <tr><td>Pull request or merge</td><td>Dev sandbox</td><td>Smoke plan</td></tr>
+  <tr><td>After deploying to UAT</td><td>UAT sandbox</td><td>Regression plan; stop the pipeline if it fails</td></tr>
+  <tr><td>Before production deploy</td><td>Production</td><td>Smoke plan, as a baseline</td></tr>
+  <tr><td>After production deploy</td><td>Production</td><td>Smoke plan: read-only checks, or prefixed test data that is cleaned up</td></tr>
+  <tr><td>Before each Salesforce release</td><td>Preview sandbox</td><td>Full regression</td></tr>
+</table></div>
+
+<h3 id="ci-setup">Set it up</h3>
+<ol class="steps-list">
+  <li><b>Build the image</b> once per SaralAutomation version and push it to your registry:
+    <div class="code" data-lang="shell"><pre><code>docker build -t ghcr.io/your-org/saral-automation:0.14.0 -f docker/Dockerfile .
+docker push ghcr.io/your-org/saral-automation:0.14.0</code></pre></div></li>
+  <li><b>Sign-in for CI:</b> use OAuth JWT (or Client Credentials) with an integration user per org. Store the values as CI secrets, never in the repository.</li>
+  <li><b>Copy a template</b> from <code>templates/ci/</code> into your Salesforce project repository and set the image name, plan, environment and connection name.</li>
+</ol>
+<div class="table-wrap"><table>
+  <tr><th>Sign-in</th><th>Environment variables</th></tr>
+  <tr><td>OAuth JWT (default)</td><td><code>SARAL_SF_CLIENT_ID</code>, <code>SARAL_SF_USERNAME</code>, <code>SARAL_SF_JWT_KEY</code> (PEM text) or <code>SARAL_SF_JWT_KEY_FILE</code>, <code>SARAL_SF_LOGIN_URL</code></td></tr>
+  <tr><td>Client Credentials</td><td><code>SARAL_SF_AUTH=clientCredentials</code>, <code>SARAL_SF_CLIENT_ID</code>, <code>SARAL_SF_CLIENT_SECRET</code>, <code>SARAL_SF_LOGIN_URL</code> (My Domain URL)</td></tr>
+  <tr><td>Other secrets</td><td><code>SARAL_SECRET_&lt;REF&gt;_&lt;KEY&gt;</code>, for example <code>SARAL_SECRET_TRACKER_TOKEN</code> or <code>SARAL_SECRET_VARIABLES_LEADPORTAL</code></td></tr>
+</table></div>
+<p><code>--connection-env &lt;name&gt;</code> builds the connection your tests use from these variables, so the laptop's CLI alias isn't needed in CI.</p>
+
+<h3 id="ci-example">Example: GitHub Actions</h3>
+<div class="code" data-lang="yaml"><pre><code>jobs:
+  test-uat:
+    runs-on: ubuntu-latest
+    environment: uat            <span class="cm"># secrets for the UAT org</span>
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regression plan on UAT
+        env:
+          SARAL_SF_AUTH: jwt
+          SARAL_SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
+          SARAL_SF_USERNAME: ${{ secrets.SF_USERNAME }}
+          SARAL_SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}
+          SARAL_SF_LOGIN_URL: ${{ secrets.SF_LOGIN_URL }}
+        run: |
+          docker run --rm -v "$PWD:/work" \
+            -e SARAL_SF_AUTH -e SARAL_SF_CLIENT_ID -e SARAL_SF_USERNAME \
+            -e SARAL_SF_JWT_KEY -e SARAL_SF_LOGIN_URL \
+            ghcr.io/your-org/saral-automation:0.14.0 run --plan regression --env uat \
+            --browser chromium --headless --workers 2 --connection-env QADev \
+            --report html,junit,json --out results/ci
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: saral-report, path: results/ci }</code></pre></div>
+<p>Make the production deploy job depend on this one (<code>needs:</code>), so a failing regression run stops the deployment. Add a required reviewer to the production environment, and a smoke job after the deploy.</p>
+<h3 id="ci-trigger">Trigger from a release tool</h3>
+<p>Release tools that call webhooks can start runs through <code>saral serve</code>: <code>POST /runs</code> with arguments such as <code>{"args":["run","--plan","smoke"]}</code> and the bearer token from <code>SARAL_TRIGGER_TOKEN</code>; <code>GET /runs/&lt;id&gt;</code> returns the result.</p>
+<div class="note"><strong>No automatic rollback</strong><p>Salesforce deployments don't roll back by themselves. If the post-deploy smoke plan fails, the pipeline alerts you; rolling back means redeploying the previous version.</p></div>
+
+<!-- 22 -->
+<h2 id="git"><span class="sec-num">22.</span>Working with Git<a class="anchor" href="#git">#</a></h2>
+<p>Keep each test project in its own repository, private if it names your orgs and users.</p>
+<ol class="steps-list">
+  <li>Create an empty repository on GitHub, GitLab, Azure Repos or Bitbucket.</li>
+  <li>Add a <code>.gitignore</code> in the project folder:
+    <div class="code" data-lang="text"><pre><code>results/
+.saral/
+*.log</code></pre></div></li>
+  <li>Commit and push:
+    <div class="code" data-lang="shell"><pre><code>git init
+git add .
+git commit -m "Initial test project"
+git branch -M main
+git remote add origin https://github.com/&lt;you&gt;/&lt;tests-repo&gt;.git
+git push -u origin main</code></pre></div></li>
+</ol>
+<p>From then on, the <b>Git</b> panel on Studio's left rail shows file status in the Explorer and lets you stage, commit, push, pull, switch branches and clone a project. Commit tests, plans, data, features, step definitions, page objects, environments and connection files; their secrets stay in the keychain. Never commit keys, passwords or the <code>results</code> folder. <span class="ui">Export project</span> saves a project as one <code>.zip</code> without Git history, results or caches.</p>
+
+<!-- 23 -->
+<h2 id="settings"><span class="sec-num">23.</span>Settings and Help<a class="anchor" href="#settings">#</a></h2>
+<div class="table-wrap"><table>
+  <tr><th>Where</th><th>What</th></tr>
+  <tr><td class="ui">Help → Settings… (<kbd>Ctrl</kbd>+<kbd>,</kbd>)</td><td>Theme (Light, Dark, System), browser, Studio proxy, time limits, updates, and <em>Use classic layout</em>.</td></tr>
+  <tr><td class="ui">Project menu (⋯)</td><td>Proxy profiles, Browser permissions, Evidence, Trust code, Validate Project, Reload, Close project.</td></tr>
+  <tr><td class="ui">Browser permissions</td><td>What the test browser does when a page asks for notifications (blocked by default), location, clipboard, camera or microphone: Block, Allow or Ask.</td></tr>
+  <tr><td class="ui">Proxy profiles</td><td><code>proxies/&lt;name&gt;.yaml</code> (http, socks or pac) for the browser and API calls; <span class="ui">Test proxy</span> checks it reaches the login URL.</td></tr>
+  <tr><td class="ui">Help menu</td><td>Quick start, Setup guide, Keyboard shortcuts, What's new, Open logs folder, Report a problem (paths and user names masked), Check for updates, About.</td></tr>
+</table></div>
+
+<!-- 24 -->
+<h2 id="shortcuts"><span class="sec-num">24.</span>Keyboard shortcuts<a class="anchor" href="#shortcuts">#</a></h2>
+<div class="table-wrap"><table>
+  <tr><th>Keys</th><th>Action</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Command palette: any action, file, step or field</td></tr>
+  <tr><td><kbd>F5</kbd> / <kbd>Shift</kbd>+<kbd>F5</kbd></td><td>Run / Debug the open test</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Record (continue recording the selected test)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo / Redo</td></tr>
+  <tr><td><kbd>Insert</kbd></td><td>Add a step from the Step Library</td></tr>
+  <tr><td><kbd>Del</kbd></td><td>Delete the selected step, or the selected file in the Explorer</td></tr>
+  <tr><td><kbd>F2</kbd> / <kbd>F4</kbd></td><td>Rename / Edit properties</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd></td><td>Move the selected step</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>Disable or enable the selected step</td></tr>
+  <tr><td><kbd>Enter</kbd></td><td>Save &amp; Run in the Recorder</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Clear the selection; close a popover</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Apply the YAML editor</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Settings</td></tr>
+</table></div>
+<p><span class="ui">Help → Keyboard shortcuts</span> lists every key of the step tree, dialogs and the Saral Recorder. On macOS, use <kbd>⌘</kbd> for <kbd>Ctrl</kbd>.</p>
+
+<!-- 25 -->
+<h2 id="troubleshooting"><span class="sec-num">25.</span>Troubleshooting<a class="anchor" href="#troubleshooting">#</a></h2>
+<div class="table-wrap"><table>
+  <tr><th>Symptom</th><th>Fix</th></tr>
+  <tr><td>Test connection fails on a CLI alias</td><td>Run <code>sf org display --target-org &lt;alias&gt;</code>. If it errors, run <code>sf org login web --alias &lt;alias&gt; --instance-url &lt;URL&gt;</code> again.</td></tr>
+  <tr><td>"Error authenticating with JWT / invalid assertion" on your own computer</td><td>A JWT sign-in replaced the browser sign-in for that user: <code>sf org logout --target-org &lt;alias&gt;</code>, then sign in with the browser again. Keep JWT for CI.</td></tr>
+  <tr><td>A field isn't offered, or a picklist value is missing</td><td><span class="ui">Sync Metadata → Sync changed</span> after any org change.</td></tr>
+  <tr><td>"Unknown variable" in a later step</td><td>The step that should store it didn't run or has no store setting. Check the Save step's saveTo, or the step's Save values.</td></tr>
+  <tr><td>A step fails because a locator changed</td><td>Use <span class="ui">Update locator</span> if offered; otherwise put the page in the right state and use <span class="ui">Re-run Step</span>, or record the step again.</td></tr>
+  <tr><td>Runs are slow or time out</td><td>Close heavy apps (including Docker when not needed). Developer Edition orgs can take 15 s or more to open an app; use fewer workers.</td></tr>
+  <tr><td>Approve fails with a sign-in or permission error</td><td>Turn on <em>Administrators Can Log in as Any User</em>, and check the admin has Manage Users.</td></tr>
+  <tr><td>Gmail: "did not accept the sign-in"</td><td>Use an app password, not the account password, and make sure 2-Step Verification is on.</td></tr>
+  <tr><td>Database tests: driver missing</td><td><span class="ui">Install driver</span> beside the connection, or <code>saral drivers install postgres</code>.</td></tr>
+  <tr><td>A "wants to show notifications" prompt appears</td><td>Notifications are blocked by default; check <span class="ui">Browser permissions</span>.</td></tr>
+  <tr><td>Code step fails with "not trusted"</td><td>Answer the trust prompt in Studio; in CI add <code>--trust-code</code>.</td></tr>
+  <tr><td>A project says <em>Not found</em> in Recent projects</td><td>It was moved or deleted. <span class="ui">Remove from list</span> takes it off without deleting files.</td></tr>
+  <tr><td>Something else</td><td><span class="ui">Help → Report a problem…</span> copies the version, system and recent messages with paths and user names masked.</td></tr>
+</table></div>
+
+<!-- 26 -->
+<h2 id="glossary"><span class="sec-num">26.</span>Glossary<a class="anchor" href="#glossary">#</a></h2>
+<div class="table-wrap"><table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="ui">Connection</td><td>A saved way to sign in to one org or system as one user.</td></tr>
+  <tr><td class="ui">Environment</td><td>A named target (dev, uat, prod) that decides which org and users connections point to.</td></tr>
+  <tr><td class="ui">Metadata Cache</td><td>The org's objects, fields, layouts and apps stored on your computer.</td></tr>
+  <tr><td class="ui">Saral Recorder</td><td>The panel beside a live browser that turns right-clicks into steps.</td></tr>
+  <tr><td class="ui">UI Page Context</td><td>A page section in a test: the page its child steps act on.</td></tr>
+  <tr><td class="ui">Smart locator</td><td>Up to three ranked locators for an element the metadata doesn't describe.</td></tr>
+  <tr><td class="ui">Page object</td><td>A YAML file naming the elements of a page, for reuse across tests.</td></tr>
+  <tr><td class="ui">Reusable test</td><td>A test with inputs and outputs that other tests call with Call Test.</td></tr>
+  <tr><td class="ui">Data source</td><td>A file whose rows a test runs once each.</td></tr>
+  <tr><td class="ui">Feature / Step definition</td><td>A Gherkin file, and the phrase-to-steps mapping behind its lines.</td></tr>
+  <tr><td class="ui">Code step</td><td>A step that runs your own TypeScript or JavaScript in its own process.</td></tr>
+  <tr><td class="ui">Test Plan / Test Instance</td><td>A named set of tests with run settings; one entry of a test in a plan.</td></tr>
+  <tr><td class="ui">Test Cycle</td><td>An extra pass of a finished plan run over the tests that failed.</td></tr>
+  <tr><td class="ui">Evidence</td><td>Screenshots, video and trace a run keeps.</td></tr>
+  <tr><td class="ui">Password variable</td><td>A secret value kept in the keychain and shown as <code>***</code>.</td></tr>
+  <tr><td class="ui">Flaky</td><td>A test that passed only on retry.</td></tr>
+</table></div>
+
+<footer>
+  <p>SaralAutomation User Guide · for version 0.14 · Screens can change between versions; when this guide and the app differ, the app's <span class="ui">Help → Quick start</span> is up to date.</p>
+  <p>Salesforce, Lightning, Agentforce and related marks are trademarks of Salesforce, Inc. SaralAutomation is an independent product and is not affiliated with or endorsed by Salesforce.</p>
+</footer>
+</main>
+</div>
+<a class="top-link" href="#top">↑ Top</a>
+<script>
+(function () {
+  // Copy buttons and language labels on code blocks
+  document.querySelectorAll('.code').forEach(function (box) {
+    var lang = box.getAttribute('data-lang');
+    if (lang) {
+      var tag = document.createElement('span');
+      tag.className = 'lang';
+      tag.textContent = lang;
+      box.appendChild(tag);
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', function () {
+      var text = box.querySelector('pre').innerText;
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+    box.appendChild(btn);
+  });
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // Filter the table of contents
+  var search = document.querySelector('.search');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.toc li'));
+  search.addEventListener('input', function () {
+    var q = search.value.trim().toLowerCase();
+    items.forEach(function (li) {
+      if (li.classList.contains('group')) { li.classList.toggle('hidden', q.length > 0); return; }
+      var a = li.querySelector('a');
+      var section = document.querySelector(a.getAttribute('href'));
+      var hay = (a.textContent + ' ' + (section ? sectionText(section) : '')).toLowerCase();
+      li.classList.toggle('hidden', q.length > 0 && hay.indexOf(q) === -1);
+    });
+  });
+  var cache = {};
+  function sectionText(h2) {
+    if (cache[h2.id]) return cache[h2.id];
+    var text = '', el = h2.nextElementSibling;
+    while (el && el.tagName !== 'H2') { text += ' ' + el.textContent; el = el.nextElementSibling; }
+    return (cache[h2.id] = text);
+  }
+
+  // Highlight the current section
+  var links = {};
+  document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && links[e.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+          links[e.target.id].classList.add('active');
+          var a = links[e.target.id], sb = document.getElementById('sidebar');
+          if (window.innerWidth > 900) {
+            var top = a.offsetTop, bottom = top + a.offsetHeight;
+            if (top < sb.scrollTop + 60) sb.scrollTop = top - 60;
+            else if (bottom > sb.scrollTop + sb.clientHeight - 20) sb.scrollTop = bottom - sb.clientHeight + 20;
+          }
+        }
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    document.querySelectorAll('main h2[id]').forEach(function (h) { observer.observe(h); });
+  }
+
+  // Mobile menu
+  var menu = document.querySelector('.menu-btn');
+  var sidebar = document.getElementById('sidebar');
+  menu.addEventListener('click', function () {
+    var open = sidebar.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  sidebar.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && window.innerWidth <= 900) {
+      sidebar.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+</body>
+</html>
